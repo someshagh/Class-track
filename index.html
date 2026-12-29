@@ -8,7 +8,6 @@
 <style>
 :root{--bg:#f5f6fa;--white:#fff;--ink:#202638;--muted:#778197;--line:#e7eaf1;--blue:#4b5bdc;--bluebg:#eff0ff;--green:#167b54;--greenbg:#e8f7ef;--red:#bd4350;--redbg:#fff0f1;--amber:#697386;--amberbg:#f1f3f6}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1080px;margin:auto;padding:24px 18px 40px}.header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.brand{display:flex;gap:11px;align-items:center}.logo{width:43px;height:43px;border-radius:13px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800}.brand h1{font-size:21px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:13px}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:9px 13px;font-weight:650}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}.actions,.tabs,.filters{display:flex;gap:8px;flex-wrap:wrap}.tabs{background:#e9ecf4;border-radius:11px;padding:4px;width:max-content;margin-bottom:18px;gap:4px}.tab{border:0;background:transparent;padding:8px 14px;border-radius:8px;color:var(--muted);font-weight:700}.tab.active{background:#fff;color:var(--ink)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat,.panel{background:var(--white);border:1px solid var(--line);border-radius:15px}.stat{padding:15px}.stat small{display:block;color:var(--muted);font-weight:800;font-size:11px}.stat strong{display:block;font-size:26px;margin:4px 0}.stat span{font-size:12px;color:var(--muted)}.columns{display:grid;grid-template-columns:1fr 1fr;gap:15px}.dashboard-lower{margin-top:15px}.schedule-form{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.schedule-form .full{grid-column:1/-1}.schedule-item{border:1px solid var(--line);border-radius:11px;padding:11px;display:flex;justify-content:space-between;gap:10px;align-items:center}.schedule-item b{display:block;font-size:14px}.schedule-item small{display:block;color:var(--muted);font-size:12px}.schedule-actions{display:flex;gap:6px;flex-wrap:wrap}.stat.blue strong{color:var(--blue)}.stat.green strong{color:var(--green)}.stat.red strong{color:var(--red)}.stat.grey strong{color:#647084}.panel{padding:18px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.panel h2{font-size:16px;margin:0}.subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.subject{background:#fff;border:1px solid var(--line);border-radius:11px;text-align:left;padding:12px;min-width:0}.subject.active,.subject:hover{background:var(--bluebg);border-color:#aeb6ff}.subject-wrap{min-width:0}.subject-wrap .subject{width:100%}.mark-btn{width:100%;margin-top:6px;color:var(--blue);border-color:#d9dcff;background:#f8f8ff}.subject b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.subject small{display:block;color:var(--muted);margin-top:3px}.pct{font-size:18px;font-weight:800;color:var(--muted);margin-top:6px}.pct.rate-good{color:#16834b}.pct.rate-excellent{color:#075b35}.pct.rate-low{color:#c93643}.bar{height:5px;background:#edf0f5;border-radius:8px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:#9aa3b2}.bar i.rate-good{background:#22a05a}.bar i.rate-excellent{background:#075b35}.bar i.rate-low{background:#d6404b}.stat.rate-good strong{color:#16834b}.stat.rate-excellent strong{color:#075b35}.stat.rate-low strong{color:#c93643}.list{display:grid;gap:8px}.record{border:1px solid var(--line);border-radius:11px;padding:11px;display:flex;justify-content:space-between;align-items:center;gap:10px}.record b{display:block;font-size:14px}.record small{display:block;color:var(--muted);font-size:12px}.record p{font-size:12px;white-space:pre-wrap;margin:5px 0 0;color:#59647a}.record-actions{display:flex;gap:5px;align-items:center;flex-shrink:0}.pill{border-radius:20px;padding:4px 8px;font-size:11px;font-weight:800;white-space:nowrap}.record:has(.pill.present){border-color:#b9e5cc;background:#f5fcf8}.record:has(.pill.absent){border-color:#f0c2c6;background:#fff8f8}.record:has(.pill.noclass){border-color:#e3e6eb;background:#f8f9fb}.save-status{font-size:12px;color:var(--muted);margin:12px 0 0;min-height:18px}.save-status.ok{color:var(--green);font-weight:700}.save-status.error{color:var(--red);font-weight:700}.present{background:var(--greenbg);color:var(--green)}.absent{background:var(--redbg);color:var(--red)}.noclass{background:var(--amberbg);color:var(--amber)}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #d9deea;border-radius:11px;font-size:13px}.empty b{display:block;color:var(--ink);margin-bottom:4px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;font-weight:750;color:#505b70}.field input,.field select,.field textarea,.filters input,.filters select{border:1px solid #dfe3ec;border-radius:9px;padding:10px;background:#fff;width:100%;min-width:0}.field textarea{min-height:95px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}.subject-add{display:flex;gap:8px;margin:14px 0 16px}.subject-add input{flex:1;min-width:0;border:1px solid #dfe3ec;border-radius:10px;padding:11px 12px}.subject-add input:focus{outline:2px solid #dfe1ff;border-color:var(--blue)}.subject-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:10px;margin-top:8px}.subject-row span{font-weight:650;font-size:14px}.danger{color:var(--red)}.hint{font-size:12px;color:var(--muted);margin:8px 0 0}.hidden{display:none!important}.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
-
 .year-controls{display:flex;align-items:center;gap:10px}.year-controls strong{font-size:18px;min-width:54px;text-align:center}.calendar-legend{display:flex;gap:13px;flex-wrap:wrap;margin:12px 0 18px;color:var(--muted);font-size:12px}.calendar-legend span{display:flex;align-items:center;gap:6px}.legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block}.legend-dot.green{background:#24a36a}.legend-dot.yellow{background:#e4b52d}.legend-dot.red{background:#d94c58}.legend-dot.grey{background:#cbd1dc}.year-calendar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.month{border:1px solid var(--line);border-radius:12px;padding:11px;min-width:0}.month h3{font-size:14px;margin:0 0 9px;text-align:center}.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}.weekday{font-size:10px;color:var(--muted);font-weight:750;padding:3px 0}.day-cell{display:grid;place-items:center;min-height:29px}.day-button{width:27px;height:27px;border:1px solid transparent;border-radius:50%;background:transparent;color:var(--ink);font-size:11px;padding:0}.day-button:hover{border-color:var(--blue)}.day-button.green{background:#dff5e8;color:#126a43;border-color:#b5e6c9;font-weight:800}.day-button.yellow{background:#fff2c9;color:#805c00;border-color:#f0d985;font-weight:800}.day-button.red{background:#ffe1e3;color:#a82f3b;border-color:#f2b8bd;font-weight:800}.day-button.grey{background:#f0f2f6;color:#788294}.day-button.selected{outline:2px solid var(--blue);outline-offset:2px}.day-button.today{box-shadow:inset 0 0 0 1px var(--blue)}.calendar-detail{margin-top:14px}.calendar-record{border:1px solid var(--line);border-radius:10px;padding:11px;display:flex;justify-content:space-between;align-items:center;gap:9px}.calendar-record .meta{min-width:0}.calendar-record b{display:block;font-size:14px}.calendar-record small{color:var(--muted);font-size:12px}.calendar-record p{margin:4px 0 0;font-size:12px;white-space:pre-wrap;color:#59647a}.calendar-record-actions{display:flex;gap:5px;flex-wrap:wrap}
 @media(max-width:760px){.year-calendar{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.year-calendar{grid-template-columns:1fr}.month{padding:12px}.day-button{width:32px;height:32px;font-size:12px}.day-cell{min-height:34px}.calendar-head{align-items:flex-start;flex-direction:column}.calendar-legend{gap:9px}.calendar-record{align-items:flex-start;flex-direction:column}.calendar-record-actions{width:100%;justify-content:flex-end}.tabs{width:100%;overflow-x:auto;flex-wrap:nowrap}.tab{white-space:nowrap;padding:8px 11px}}
 
@@ -134,12 +133,13 @@ body.ct-authenticated .app{display:block}
   <div id="ctConfigWarning" class="ct-config-warning ct-auth-hidden">Cloud setup is not complete. Add your Supabase project URL and publishable anon key in <b>supabase-config.js</b>, then deploy again. Never add a service-role key here.</div>
   <h2 id="ctAuthTitle">Welcome back</h2><p id="ctAuthSubtitle" class="ct-auth-sub">Sign in to access your private academic workspace.</p>
   <form id="ctAuthForm" class="ct-auth-form">
-   <label id="ctNameWrap" class="ct-auth-hidden">Your name<input id="ctAuthName" autocomplete="name" maxlength="80" placeholder="Student name"></label>
-   <label>Email address<input id="ctAuthEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+   
+<label>Sign in as<select id="ctLoginRole"><option value="student">Student</option><option value="admin">Administrator</option></select></label>
+   <label>Student code<input id="ctAuthEmail" type="text" autocomplete="username" required maxlength="254" placeholder="Enter your unique student code"></label>
    <label>Password<input id="ctAuthPassword" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="At least 8 characters"></label>
-   <label id="ctConsentWrap" class="ct-auth-hidden" style="display:flex;grid-template-columns:auto 1fr;align-items:start;gap:8px;font-weight:500"><input id="ctConsent" type="checkbox" style="width:auto;margin-top:3px" disabled> <span>I agree to the <a href="./terms.html" target="_blank" rel="noopener">Terms of Use</a> and have read the <a href="./privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label><button id="ctAuthSubmit" class="ct-auth-btn" type="submit">Sign in</button>
+   <button id="ctAuthSubmit" class="ct-auth-btn" type="submit">Sign in</button>
   </form>
-  <div class="ct-auth-actions"><button id="ctModeToggle" class="ct-auth-secondary" type="button">Create an account</button><button id="ctForgot" class="ct-auth-secondary" type="button">Forgot password?</button></div>
+ <button id="ctForgot" class="ct-auth-secondary" type="button">Forgot password?</button></div>
   <p id="ctAuthStatus" class="ct-auth-status" role="status" aria-live="polite"></p>
   <p class="ct-auth-privacy">Your academic records are stored in your own cloud workspace. Other students cannot access them. Use a personal device where possible. Read <a href="./privacy.html" target="_blank" rel="noopener">Privacy & data policy</a>.</p>
  </div>
@@ -744,7 +744,18 @@ setTimeout(()=>{try{ensureV15Data();window.__classtrackV15Ready=true;if(el('spec
  const authShell=$('ctAuthShell'), app=document.querySelector('.app');
  const setStatus=(m,t='')=>{const n=$('ctAuthStatus');if(n){n.textContent=m;n.className='ct-auth-status '+t;}};
  const setCloud=(m)=>{if($('ctCloudState'))$('ctCloudState').textContent=m;};
- const setMode=(mode)=>{authMode=mode;const signup=mode==='signup',reset=mode==='reset';$('ctAuthTitle').textContent=signup?'Create your ClassTrack account':reset?'Set a new password':'Welcome back';$('ctAuthSubtitle').textContent=signup?'Create a private academic workspace.':reset?'Choose a new password for your account.':'Sign in to access your private academic workspace.';$('ctAuthSubmit').textContent=signup?'Create account':reset?'Update password':'Sign in';$('ctModeToggle').textContent=signup?'Already have an account? Sign in':'Create an account';$('ctNameWrap').classList.toggle('ct-auth-hidden',!signup);$('ctConsentWrap').classList.toggle('ct-auth-hidden',!signup);$('ctConsent').disabled=!signup;$('ctConsent').required=signup;if(!signup)$('ctConsent').checked=false;$('ctAuthPassword').autocomplete=(signup||reset)?'new-password':'current-password';$('ctModeToggle').classList.toggle('ct-auth-hidden',reset);$('ctForgot').classList.toggle('ct-auth-hidden',signup||reset);setStatus('');};
+ const setMode=(mode)=>{
+ authMode=mode;
+ const reset=mode==='reset';
+ $('ctAuthTitle').textContent=reset?'Set a new password':'Welcome back';
+ $('ctAuthSubtitle').textContent=reset?'Choose a new password for your account.':'Sign in to access your private academic workspace.';
+ $('ctAuthSubmit').textContent=reset?'Update password':'Sign in';
+ $('ctLoginRole').disabled=reset;
+ $('ctAuthEmail').disabled=reset;
+ $('ctForgot').classList.toggle('ct-auth-hidden',reset||$('ctLoginRole').value!=='admin');
+ $('ctAuthPassword').autocomplete=reset?'new-password':'current-password';
+ setStatus('');
+};
  const showAuth=()=>{document.body.classList.remove('ct-authenticated');authShell.classList.remove('ct-auth-hidden');};
  const showApp=()=>{authShell.classList.add('ct-auth-hidden');document.body.classList.add('ct-authenticated');};
  const hasLocalContent=d=>!!(d&&((d.subjects||[]).length||(d.classes||[]).length||(d.schedules||[]).length));
@@ -781,17 +792,54 @@ setTimeout(()=>{try{ensureV15Data();window.__classtrackV15Ready=true;if(el('spec
   catch(e){console.error('ClassTrack cloud save failed',e);window.__classTrackSaveError=e.message||'Cloud save failed';setCloud('Sync error');showSaveStatus('Cloud save failed. Your change was not confirmed. '+window.__classTrackSaveError,'error');return false;}
  };
  async function init(){
-  if(!configured||!window.supabase?.createClient){$('ctConfigWarning').classList.remove('ct-auth-hidden');$('ctAuthForm').classList.add('ct-auth-hidden');$('ctModeToggle').classList.add('ct-auth-hidden');$('ctForgot').classList.add('ct-auth-hidden');setStatus('Cloud configuration is required before accounts can be used.');showAuth();return;}
+  if(!configured||!window.supabase?.createClient){$('ctConfigWarning').classList.remove('ct-auth-hidden');$('ctAuthForm').classList.add('ct-auth-hidden');$('ctForgot').classList.add('ct-auth-hidden');setStatus('Cloud configuration is required before accounts can be used.');showAuth();return;}
   client=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-  $('ctModeToggle').addEventListener('click',()=>setMode(authMode==='login'?'signup':'login'));
-  $('ctAuthForm').addEventListener('submit',async e=>{e.preventDefault();if(authBusy)return;authBusy=true;const email=$('ctAuthEmail').value.trim(),password=$('ctAuthPassword').value; $('ctAuthSubmit').disabled=true;setStatus(authMode==='signup'?'Creating your account…':'Signing in…');try{
-    if(authMode==='reset'){const {error}=await client.auth.updateUser({password});if(error)throw error;await client.auth.signOut();activeUser=null;cloudRevision=0;setMode('login');setStatus('Password updated. Sign in with your new password.','ok');}
-    else if(authMode==='signup'){
-     const name=$('ctAuthName').value.trim();if(!name)throw new Error('Enter your name.');if(!$('ctConsent').checked)throw new Error('Please accept the Terms of Use and Privacy Policy to create an account.');
-     const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:location.origin+location.pathname}});if(error)throw error;
-     if(data.session){await enterWorkspace(data.user);}else{setMode('login');setStatus('Account created. Check your email to verify your address, then sign in.','ok');}
-    }else{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;await enterWorkspace(data.user);}
-   }catch(err){setStatus(err.message||'Authentication failed.','error');}finally{authBusy=false;$('ctAuthSubmit').disabled=false;}});
+  
+  $('ctLoginRole').addEventListener('change',()=>{
+ const admin=$('ctLoginRole').value==='admin';
+ $('ctLoginIdLabel').firstChild.textContent=admin?'Administrator email':'Student code';
+ $('ctAuthEmail').type=admin?'email':'text';
+ $('ctAuthEmail').placeholder=admin?'admin@example.com':'Enter your unique student code';
+ $('ctForgot').classList.toggle('ct-auth-hidden',!admin);
+});
+
+$('ctAuthForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(authBusy)return;
+ authBusy=true;
+ const role=$('ctLoginRole').value;
+ const rawId=$('ctAuthEmail').value.trim();
+ const password=$('ctAuthPassword').value;
+ const email=role==='student'?rawId.toLowerCase()+'@students.classtrack.invalid':rawId;
+ $('ctAuthSubmit').disabled=true;
+ setStatus('Signing in…');
+ try{
+  if(authMode==='reset'){
+   const {error}=await client.auth.updateUser({password});
+   if(error)throw error;
+   await client.auth.signOut();
+   activeUser=null;
+   cloudRevision=0;
+   setMode('login');
+   setStatus('Password updated. Sign in with your new password.','ok');
+  }else{
+   const {data,error}=await client.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   const {data:profile,error:profileError}=await client.from('profiles').select('role').eq('id',data.user.id).single();
+   if(profileError)throw profileError;
+   if(profile?.role!==role){
+    await client.auth.signOut();
+    throw new Error('Choose the correct sign-in type for this account.');
+   }
+   await enterWorkspace(data.user);
+  }
+ }catch(err){
+  setStatus(err.message||'Authentication failed.','error');
+ }finally{
+  authBusy=false;
+  $('ctAuthSubmit').disabled=false;
+ }
+});
   $('ctForgot').addEventListener('click',async()=>{const email=$('ctAuthEmail').value.trim();if(!email){setStatus('Enter your email address first.','error');return;}try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;setStatus('Password reset instructions sent if the account exists.','ok');}catch(e){setStatus(e.message,'error');}});
   async function clearLocalUserData(){try{if(!db)await openDB();await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).delete('appData');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}catch(e){console.warn('Could not clear local workspace cache',e);}try{localStorage.removeItem(STORE);localStorage.removeItem('classtrack-auto-backups-v15');}catch(e){}}
   $('ctSignOut').addEventListener('click',async()=>{if(!confirm('Sign out? ClassTrack will remove this account’s local browser cache from this device. Your cloud records will remain in your account.'))return;const {error}=await client.auth.signOut();if(error){setCloud('Sign-out error');setStatus(error.message,'error');return;}activeUser=null;cloudRevision=0;await clearLocalUserData();showAuth();setMode('login');setStatus('You have signed out. Local account data was cleared from this browser.','ok');});
