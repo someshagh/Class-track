@@ -1,4 +1,3 @@
-
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
@@ -34,38 +33,31 @@ Deno.serve(async (req) => {
       global: { headers: { Authorization: authHeader } },
     });
 
-    const { data: { user }, error: authError } =
-      await userClient.auth.getUser();
-
-    if (authError || !user) {
-      return respond({ error: "Invalid session" }, 401);
-    }
+    const { data: { user }, error: authError } = await userClient.auth.getUser();
+    if (authError || !user) return respond({ error: "Invalid session" }, 401);
 
     const adminClient = createClient(url, serviceKey);
 
     const { data: profile, error: profileError } = await adminClient
       .from("profiles")
-      .select("role")
+      .select("role, is_active")
       .eq("id", user.id)
       .single();
 
-    if (profileError || profile?.role !== "admin") {
+    if (profileError || profile?.role !== "admin" || profile?.is_active === false) {
       return respond({ error: "Administrator access required" }, 403);
     }
 
     const { code, password, name } = await req.json();
-
     const studentCode = String(code || "").trim().toUpperCase();
     const studentName = String(name || "").trim();
 
     if (!/^[A-Z0-9-]{4,24}$/.test(studentCode)) {
-      return respond({ error: "Invalid student code" }, 400);
+      return respond({ error: "Invalid student code (use 4-24 letters, numbers, or hyphens)" }, 400);
     }
-
     if (typeof password !== "string" || password.length < 8) {
       return respond({ error: "Password must be at least 8 characters" }, 400);
     }
-
     if (!studentName || studentName.length > 80) {
       return respond({ error: "Enter a valid student name" }, 400);
     }
@@ -80,16 +72,15 @@ Deno.serve(async (req) => {
 
     if (existing) return respond({ error: "Student code already exists" }, 409);
 
-    const { data: created, error: createError } =
-      await adminClient.auth.admin.createUser({
-        email,
-        password,
-        email_confirm: true,
-        user_metadata: {
-          display_name: studentName,
-          student_code: studentCode,
-        },
-      });
+    const { data: created, error: createError } = await adminClient.auth.admin.createUser({
+      email,
+      password,
+      email_confirm: true,
+      user_metadata: {
+        display_name: studentName,
+        student_code: studentCode,
+      },
+    });
 
     if (createError || !created.user) {
       return respond({ error: createError?.message || "Could not create account" }, 400);
@@ -101,6 +92,7 @@ Deno.serve(async (req) => {
         display_name: studentName,
         role: "student",
         student_code: studentCode,
+        is_active: true,
       })
       .eq("id", created.user.id);
 
@@ -111,10 +103,7 @@ Deno.serve(async (req) => {
 
     return respond({
       success: true,
-      student: {
-        name: studentName,
-        code: studentCode,
-      },
+      student: { name: studentName, code: studentCode },
     });
   } catch {
     return respond({ error: "Unexpected server error" }, 500);
