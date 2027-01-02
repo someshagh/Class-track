@@ -114,13 +114,73 @@ body.ct-authenticated .app{display:block}
 .ct-accountbar button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 12px;font-size:12.5px;font-weight:700}
 .ct-accountbar button:hover{background:#f4f6fb}
 .ct-student-only{}
-body.ct-role-admin .ct-student-only{display:none!important}
+body.ct-role-admin .ct-danger-zone{display:none!important}
+body.ct-role-student .ct-danger-zone{display:none!important}
 body.ct-role-admin .logo{background:var(--admin)}
 body.ct-role-admin .v20-kicker{color:var(--admin)}
 body.ct-role-admin .v20-tag{background:var(--admin-bg);color:var(--admin)}
 body.ct-role-admin .v20-nav .tab.active{background:var(--admin);border-color:var(--admin)}
 .ct-admin-only{display:none}
 body.ct-role-admin .ct-admin-only{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.ct-readonly-banner{display:none;align-items:center;justify-content:space-between;gap:10px;background:#f4f7ff;border:1px solid #cfd9fb;color:#283b6e;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:13px;font-weight:600;flex-wrap:wrap}
+body.ct-role-student .ct-readonly-banner{display:flex}
+.dark .ct-readonly-banner{background:#1b243d;border-color:#344675;color:#cfe0ff}
+
+.ct-editing-banner{display:none;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(120deg,#0f6e6e,#115555);color:#fff;border-radius:13px;padding:11px 16px;margin-bottom:14px;font-size:13.5px;flex-wrap:wrap;box-shadow:0 8px 22px rgba(15,110,110,.22)}
+.ct-editing-banner.active{display:flex}
+.ct-editing-banner button{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.16);color:#fff;border-radius:9px;padding:6px 12px;font-size:12.5px;font-weight:750}
+.ct-editing-banner button:hover{background:rgba(255,255,255,.28)}
+
+/* Student Read-Only Mode: hide all create/edit/delete controls cleanly */
+body.ct-role-student .primary-actions,
+body.ct-role-student .more-menu-list button[onclick*="importData"],
+body.ct-role-student .more-menu-list button[onclick*="openDataManager"],
+body.ct-role-student .more-menu-list button[onclick*="subjectPage"],
+body.ct-role-student .mark-btn,
+body.ct-role-student .quick-actions,
+body.ct-role-student #quickModeButton,
+body.ct-role-student .subject-add,
+body.ct-role-student .subject-semester-field,
+body.ct-role-student #semesterForm,
+body.ct-role-student #addForDate,
+body.ct-role-student .calendar-record .btn,
+body.ct-role-student .record-actions .btn,
+body.ct-role-student #classPage,
+body.ct-role-student #assessmentForm,
+body.ct-role-student button[onclick*="createManualV15Backup"],
+body.ct-role-student button[onclick*="undoLastChange"],
+body.ct-role-student #accentChoice,
+body.ct-role-student #personalTarget,
+body.ct-role-student #defaultPageChoice,
+body.ct-role-student #dashboardDensity,
+body.ct-role-student button[onclick*="resetDashboard"],
+body.ct-role-student #weeklyForm,
+body.ct-role-student #weeklyBreakForm,
+body.ct-role-student .quick-break-setup,
+body.ct-role-student .copy-week-grid,
+body.ct-role-student .planner-controls,
+body.ct-role-student #templateForm,
+body.ct-role-student #holidayForm,
+body.ct-role-student #specialDayForm,
+body.ct-role-student .template-line button,
+body.ct-role-student #studyTaskForm,
+body.ct-role-student #studyNoteForm,
+body.ct-role-student #examForm,
+body.ct-role-student #studentProfileForm button[type="submit"],
+body.ct-role-student .reminder-actions,
+body.ct-role-student button[onclick*="removeSubject"],
+body.ct-role-student button[onclick*="removeClass"],
+body.ct-role-student button[onclick*="editClass"],
+body.ct-role-student #ctEditHide{display:none!important}
+body.ct-role-student #studentProfileForm input,
+body.ct-role-student #studentProfileForm select,
+body.ct-role-student #studentProfileForm textarea{background:var(--bg);cursor:not-allowed;opacity:.85}
+body.ct-role-student .copy-week-grid,
+body.ct-role-student #analyticsPage .panel:has(#accentChoice),
+body.ct-role-student #analyticsPage .panel:has(#defaultPageChoice),
+body.ct-role-student #plannerPage .panel:has(.copy-week-grid),
+body.ct-role-student #plannerPage .panel:has(#weeklyBreakForm){display:none!important}
 
 .ct-welcome-card{display:flex;justify-content:space-between;align-items:center;gap:14px;background:linear-gradient(120deg,#edf0ff 0%,#f7f8ff 100%);border:1px solid #d9dfff;border-radius:15px;padding:15px 18px;margin-bottom:14px;flex-wrap:wrap}
 .ct-welcome-card h2{margin:0;font-size:18px;color:#1c2536}
@@ -400,6 +460,14 @@ body{background:linear-gradient(135deg,#f5f7fc 0%,#eff2f9 100%);color:var(--ink)
   <button class="btn theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode">☾ Dark mode</button>
  </div></header>
  <p id="globalSaveStatus" class="save-status ct-student-only" aria-live="polite">Your private ClassTrack cloud workspace is active. Changes sync when saved.</p>
+ <div id="ctReadOnlyBanner" class="ct-readonly-banner" role="note">
+  <span>🔒 <b>View-only student account</b> — Only your administrator can add, edit, or delete attendance, subjects, timetable, notes, or profile details.</span>
+  <button class="btn sm" type="button" onclick="exportData()">Export my copy</button>
+ </div>
+ <div id="ctEditingStudentBanner" class="ct-editing-banner" role="status" aria-live="polite">
+  <span>✏️ Editing student: <b id="ctEditingStudentLabel">—</b> · All changes you save apply to this student's account.</span>
+  <button type="button" id="ctExitEditStudentBtn">← Back to Student Management</button>
+ </div>
  <div class="workspace-label" id="ctWorkspaceLabel">ACADEMIC WORKSPACE</div>
  <nav class="tabs v20-nav" aria-label="Main navigation">
   <button class="tab active ct-student-only" id="tabHome" onclick="showPage('homePage')">▦ Overview</button>
@@ -458,14 +526,14 @@ body{background:linear-gradient(135deg,#f5f7fc 0%,#eff2f9 100%);color:var(--ink)
  <section id="profilePage" class="hidden v20-page">
   <div class="v20-pagehead"><div><div class="v20-kicker">YOUR ACADEMIC IDENTITY</div><h2>Student profile</h2><p class="hint">View your account details and update your personal study preferences.</p></div><span class="v20-tag">Personal workspace</span></div>
   <div class="panel" style="margin-bottom:14px">
-   <div class="panelhead"><h2>Account details</h2><span class="ct-role-pill student">Student Account</span></div>
+   <div class="panelhead"><h2>Account details</h2><span class="ct-role-pill student" id="acctDetailRolePill">Student Account</span></div>
    <div class="ct-profile-summary" id="ctProfileAccountDetails">
     <div class="ct-profile-kv"><small>Display Name</small><strong id="acctDetailName">—</strong></div>
-    <div class="ct-profile-kv"><small>Student Code</small><strong id="acctDetailCode">—</strong></div>
+    <div class="ct-profile-kv"><small id="acctDetailCodeLabel">Student Code</small><strong id="acctDetailCode">—</strong></div>
     <div class="ct-profile-kv"><small>Account Status</small><strong id="acctDetailStatus">Active</strong></div>
     <div class="ct-profile-kv"><small>Joined On</small><strong id="acctDetailJoined">—</strong></div>
    </div>
-   <p class="hint">Use your Student Code to sign in at <a href="./student.html">Student Login Page</a>.</p>
+   <p class="hint" id="acctDetailLoginHint">Use your Student Code to sign in at <a href="./student.html">Student Login Page</a>.</p>
   </div>
   <div class="panel"><div class="panelhead"><h2>Academic details</h2></div><form id="studentProfileForm" class="formgrid"><div class="field"><label for="profileName">Name</label><input id="profileName" maxlength="80"></div><div class="field"><label for="profileInstitution">Institution</label><input id="profileInstitution" maxlength="100"></div><div class="field"><label for="profileCourse">Course</label><input id="profileCourse" maxlength="80"></div><div class="field"><label for="profileAcademicYear">Academic year</label><input id="profileAcademicYear" maxlength="30"></div><div class="field"><label for="profileGoal">Goal</label><input id="profileGoal" maxlength="120"></div><div class="field"><label for="profileTarget">Target (%)</label><input id="profileTarget" type="number" min="1" max="100" value="75"></div><div class="full"><button class="btn primary">Save student profile</button><span id="profileMessage" class="save-status"></span></div></form></div>
   <div class="panel ct-danger-zone ct-student-only" style="margin-top:14px">
@@ -817,9 +885,71 @@ if(el('reportMonth'))el('reportMonth').value=localDate().slice(0,7);
   return 'chooser';
  };
 
+ let editingStudent=null; // {id, name, code} when Admin is editing a student's workspace
+ let adminOwnWorkspaceCache=null; // preserves Admin's own appData/revision while editing a student
+
+ const setStudentReadOnlyLocks=(isReadOnly)=>{
+  const profForm=$('studentProfileForm');
+  if(profForm){
+   profForm.querySelectorAll('input,select,textarea,button[type="submit"]').forEach(el=>{
+    el.disabled=!!isReadOnly;
+   });
+  }
+  const gs=$('globalSaveStatus');
+  if(gs&&isReadOnly){
+   gs.textContent='View-only mode — only administrators can edit records.';
+   gs.className='save-status';
+  }
+ };
+
+ const guardWriteAction=(label='')=>{
+  if(window.__ctIsAdmin)return true;
+  if(typeof showSaveStatus==='function')showSaveStatus(`View-only account: only administrators can ${label||'edit records'}.`,'error');
+  return false;
+ };
+
+ // Capture-phase interceptor blocks ALL mutating form submissions for non-admins.
+ const READ_ONLY_PROTECTED_FORMS=new Set([
+  'classForm','semesterForm','weeklyForm','weeklyBreakForm','templateForm',
+  'holidayForm','specialDayForm','assessmentForm','studyTaskForm',
+  'studyNoteForm','examForm','studentProfileForm'
+ ]);
+ document.addEventListener('submit',e=>{
+  const form=e.target;
+  if(!form||!form.id||!READ_ONLY_PROTECTED_FORMS.has(form.id))return;
+  if(!window.__ctIsAdmin){
+   e.preventDefault();
+   e.stopImmediatePropagation();
+   guardWriteAction('save changes');
+  }
+ },true);
+
+ // Wrap mutating global functions so students cannot trigger edits even from inline handlers or console.
+ [
+  'newClass','markToday','quickMark','editClass','removeClass','addSubject','removeSubject',
+  'quickAttendance','addClassForSelectedDate','openDataManager','importData','confirmDataClear',
+  'undoLastChange','generateWeeklyClasses','loadTimetableTemplate','toggleQuickAttendance',
+  'savePersonalTarget','saveDefaultPage','saveDashboardDensity','setAccent','resetDashboard',
+  'saveReminderLead','completeSchedule','setWeeklyOffDay','createManualV15Backup','saveClass',
+  'saveClassWithHistory','addQuickBreakToSelectedDays','copyWeeklyDayToSelected','copyWeeklyDayToAll'
+ ].forEach(fnName=>{
+  const orig=window[fnName];
+  if(typeof orig==='function'&&!orig.__ctGuarded){
+   const wrapped=function(...args){
+    if(!guardWriteAction())return;
+    return orig.apply(this,args);
+   };
+   wrapped.__ctGuarded=true;
+   window[fnName]=wrapped;
+  }
+ });
+
  const showAuth=(preferredView)=>{
   window.__ctIsAdmin=false;
-  document.body.classList.remove('ct-authenticated','ct-role-admin');
+  editingStudent=null;
+  adminOwnWorkspaceCache=null;
+  $('ctEditingStudentBanner')?.classList.remove('active');
+  document.body.classList.remove('ct-authenticated','ct-role-admin','ct-role-student');
   $('ctAuthShell').classList.remove('ct-auth-hidden');
   showPortalView(preferredView||getRequestedPortal());
  };
@@ -827,19 +957,21 @@ if(el('reportMonth'))el('reportMonth').value=localDate().slice(0,7);
  const showApp=(isAdmin)=>{
   window.__ctIsAdmin=!!isAdmin;
   document.body.classList.toggle('ct-role-admin',!!isAdmin);
+  document.body.classList.toggle('ct-role-student',!isAdmin);
   $('ctAccountBar')?.classList.toggle('is-admin',!!isAdmin);
   $('tabAdmin').classList.toggle('hidden',!isAdmin);
+  setStudentReadOnlyLocks(!isAdmin);
   const rolePill=$('ctRolePill');
   if(rolePill){
-   rolePill.textContent=isAdmin?'Administrator':'Student';
+   rolePill.textContent=isAdmin?'Administrator':'Student (View only)';
    rolePill.className='ct-role-pill '+(isAdmin?'admin':'student');
   }
   const subtitle=$('ctHeaderSubtitle');
-  if(subtitle)subtitle.textContent=isAdmin?'Administrator Console — Student Management':'Your complete academic workspace';
+  if(subtitle)subtitle.textContent=isAdmin?'Academic Workspace & Student Management':'Your attendance & academic details (View only)';
   const logo=$('ctBrandLogo');
   if(logo)logo.textContent=isAdmin?'🛡':'✓';
   const wsLabel=$('ctWorkspaceLabel');
-  if(wsLabel)wsLabel.textContent=isAdmin?'ADMINISTRATION':'ACADEMIC WORKSPACE';
+  if(wsLabel)wsLabel.textContent=isAdmin?'ACADEMIC WORKSPACE & ADMIN':'MY DETAILS (VIEW ONLY)';
   $('ctAuthShell').classList.add('ct-auth-hidden');
   document.body.classList.add('ct-authenticated');
  };
@@ -848,18 +980,29 @@ if(el('reportMonth'))el('reportMonth').value=localDate().slice(0,7);
   const email=activeUser?.email||'';
   const fallbackCode=email.endsWith(STUDENT_DOMAIN)?email.slice(0,-STUDENT_DOMAIN.length).toUpperCase():'';
   const code=activeProfile?.student_code||fallbackCode||'—';
-  const name=activeProfile?.display_name||appData?.studentProfile?.name||fallbackCode||'Student';
+  const name=activeProfile?.display_name||appData?.studentProfile?.name||fallbackCode||(window.__ctIsAdmin?'Administrator':'Student');
   return {name,code,email,joined:activeProfile?.created_at||activeUser?.created_at||'',active:activeProfile?.is_active!==false};
  };
 
  const updateAccountDetailsUI=(isAdmin)=>{
   const acctEl=$('ctAccountEmail');
+  const info=studentDisplayInfo();
+  const roleBadge=$('acctDetailRolePill'),codeLbl=$('acctDetailCodeLabel'),loginHint=$('acctDetailLoginHint');
   if(isAdmin){
    const label=activeProfile?.display_name?`${activeProfile.display_name} (${activeUser?.email||'Admin'})`:(activeUser?.email||'Administrator');
    if(acctEl)acctEl.textContent=label;
+   if(roleBadge){roleBadge.textContent='Administrator Account';roleBadge.className='ct-role-pill admin';}
+   if(codeLbl)codeLbl.textContent='Admin Email';
+   if(loginHint)loginHint.innerHTML='Use your Administrator Email to sign in at <a href="./admin.html">Admin Login Page</a>.';
+   if($('acctDetailName'))$('acctDetailName').textContent=activeProfile?.display_name||'Administrator';
+   if($('acctDetailCode'))$('acctDetailCode').textContent=activeUser?.email||'Admin account';
+   if($('acctDetailStatus'))$('acctDetailStatus').textContent=info.active?'Active (Admin)':'Disabled';
+   if($('acctDetailJoined'))$('acctDetailJoined').textContent=fmtDate(info.joined);
   }else{
-   const info=studentDisplayInfo();
    if(acctEl)acctEl.textContent=info.code&&info.code!=='—'?`${info.name} · ${info.code}`:info.name;
+   if(roleBadge){roleBadge.textContent='Student Account';roleBadge.className='ct-role-pill student';}
+   if(codeLbl)codeLbl.textContent='Student Code';
+   if(loginHint)loginHint.innerHTML='Use your Student Code to sign in at <a href="./student.html">Student Login Page</a>.';
    if($('acctDetailName'))$('acctDetailName').textContent=info.name;
    if($('acctDetailCode'))$('acctDetailCode').textContent=info.code;
    if($('acctDetailStatus'))$('acctDetailStatus').textContent=info.active?'Active':'Disabled';
@@ -868,26 +1011,26 @@ if(el('reportMonth'))el('reportMonth').value=localDate().slice(0,7);
  };
 
  window.updateStudentWelcomeBanner=function(){
-  if(window.__ctIsAdmin||!activeUser)return;
-  const info=studentDisplayInfo();
+  if(!activeUser)return;
+  const info=editingStudent?{name:editingStudent.name,code:editingStudent.code}:studentDisplayInfo();
   const titleEl=$('ctWelcomeTitle'),hintEl=$('ctWelcomeHint'),metaEl=$('ctWelcomeMeta');
   if(!titleEl||!hintEl||!metaEl)return;
-  titleEl.textContent=`Welcome, ${info.name}`;
+  titleEl.textContent=editingStudent?`Editing: ${info.name}`:`Welcome, ${info.name}`;
   const st=counts(appData.classes||[]);
   const target=Number(appData.studentProfile?.target||appData.settings?.target||75);
-  let msg='Start by adding your subjects and marking today’s class.';
+  let msg=editingStudent?'Changes you save here update this student’s account directly.':(window.__ctIsAdmin?'Use Student management to manage or edit students, or track your own classes here.':'View your attendance and subject percentages below. Only your administrator can make edits.');
   if(st.held>0){
    if(st.rate>=target){
     const canMiss=Math.floor((st.p*100/target)-st.held);
-    msg=canMiss>0?`On track at ${st.rate}% (target ${target}%). You can miss up to ${canMiss} class${canMiss===1?'':'es'} and stay above ${target}%.`:`On track at ${st.rate}%. Attend the next class to keep above your ${target}% target.`;
+    msg=canMiss>0?`On track at ${st.rate}% (target ${target}%). Can miss up to ${canMiss} class${canMiss===1?'':'es'} and stay above ${target}%.`:`On track at ${st.rate}%. Next class keeps attendance above ${target}%.`;
    }else{
     const need=Math.ceil(((target*st.held)-(100*st.p))/(100-target));
-    msg=`Currently at ${st.rate}% (below ${target}% target). Attend the next ${Math.max(1,need)} class${need===1?'':'es'} in a row to reach ${target}%.`;
+    msg=`Currently at ${st.rate}% (below ${target}% target). Need ${Math.max(1,need)} class${need===1?'':'es'} in a row to reach ${target}%.`;
    }
   }
   hintEl.textContent=msg;
   metaEl.innerHTML=[
-   info.code&&info.code!=='—'?`<span class="ct-info-pill">Code: ${safe(info.code)}</span>`:'',
+   editingStudent?`<span class="ct-info-pill">Student: ${safe(info.code||'—')}</span>`:(window.__ctIsAdmin?`<span class="ct-info-pill">Role: Admin</span>`:(info.code&&info.code!=='—'?`<span class="ct-info-pill">Code: ${safe(info.code)}</span>`:'')),
    `<span class="ct-info-pill">Target: ${safe(target)}%</span>`,
    `<span class="ct-info-pill">Subjects: ${(appData.subjects||[]).length}/10</span>`
   ].join('');
@@ -902,8 +1045,22 @@ if(el('reportMonth'))el('reportMonth').value=localDate().slice(0,7);
 
  const hasLocalContent=d=>!!(d&&((d.subjects||[]).length||(d.classes||[]).length||(d.schedules||[]).length));
  async function readLocal(){try{if(!db)await openDB();const d=await new Promise((res,rej)=>{const tx=db.transaction(DB_STORE,'readonly'),r=tx.objectStore(DB_STORE).get('appData');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});if(validData(d))return JSON.parse(JSON.stringify(d));}catch(_){}try{const d=JSON.parse(localStorage.getItem(STORE)||'null');if(validData(d))return d;}catch(_){}return {subjects:[],classes:[],schedules:[]};}
- async function cloudRead(){const {data,error}=await client.from('student_workspaces').select('data,revision').eq('user_id',activeUser.id).maybeSingle();if(error)throw error;return data||null;}
- async function cloudWrite(data,expected){const {data:result,error}=await client.rpc('save_my_workspace',{p_data:data,p_expected_revision:expected});if(error)throw error;const rev=Number(result);if(!Number.isFinite(rev)||rev<1)throw new Error('Invalid revision');cloudRevision=rev;}
+ async function cloudRead(userId){const targetId=userId||activeUser.id;const {data,error}=await client.from('student_workspaces').select('data,revision').eq('user_id',targetId).maybeSingle();if(error)throw error;return data||null;}
+ async function cloudWrite(data,expected){
+  if(!window.__ctIsAdmin)throw new Error('Only administrators can edit records.');
+  if(editingStudent?.id){
+   const {data:result,error}=await client.rpc('admin_save_student_workspace',{p_student_id:editingStudent.id,p_data:data,p_expected_revision:expected});
+   if(error)throw error;
+   const rev=Number(result);if(!Number.isFinite(rev)||rev<1)throw new Error('Invalid revision');
+   cloudRevision=rev;
+   adminWorkspaces.set(editingStudent.id,{user_id:editingStudent.id,data:JSON.parse(JSON.stringify(data)),revision:rev,updated_at:new Date().toISOString()});
+   return;
+  }
+  const {data:result,error}=await client.rpc('save_my_workspace',{p_data:data,p_expected_revision:expected});
+  if(error)throw error;
+  const rev=Number(result);if(!Number.isFinite(rev)||rev<1)throw new Error('Invalid revision');
+  cloudRevision=rev;
+ }
 
  async function callEdgeFunction(fnName,payload){
   const {data:{session}}=await client.auth.getSession();
@@ -1035,7 +1192,8 @@ if(el('reportMonth'))el('reportMonth').value=localDate().slice(0,7);
     <td>${attCell}</td>
     <td><span class="pill ${active?'admin-badge-active':'admin-badge-disabled'}">${active?'Active':'Disabled'}</span></td>
     <td><div class="actions">
-     <button class="btn sm admin-primary" type="button" data-admin-action="view" data-id="${safe(s.id)}">View details</button>
+     <button class="btn sm admin-primary" type="button" data-admin-action="edit" data-id="${safe(s.id)}">Edit data</button>
+     <button class="btn sm" type="button" data-admin-action="view" data-id="${safe(s.id)}">View details</button>
      <button class="btn sm" type="button" data-admin-action="reset" data-id="${safe(s.id)}">Reset pass</button>
      <button class="btn sm ${active?'danger':''}" type="button" data-admin-action="toggle" data-id="${safe(s.id)}">${active?'Disable':'Enable'}</button>
     </div></td>
@@ -1104,6 +1262,7 @@ if(el('reportMonth'))el('reportMonth').value=localDate().slice(0,7);
   }
 
   html+=`<div class="actions" style="justify-content:flex-end;border-top:1px solid var(--line);padding-top:12px">
+   <button class="btn sm admin-primary" type="button" id="adminDetailEditBtn">Edit student's records</button>
    ${wsStats&&wsStats.classes.length?`<button class="btn sm" type="button" id="adminDetailExportBtn">Export attendance CSV</button>`:''}
    <button class="btn sm" type="button" id="adminDetailCopyBtn">Copy login URL &amp; code</button>
    <button class="btn sm" type="button" id="adminDetailResetBtn">Reset password</button>
@@ -1111,6 +1270,7 @@ if(el('reportMonth'))el('reportMonth').value=localDate().slice(0,7);
   </div>`;
 
   $('adminDetailBody').innerHTML=html;
+  $('adminDetailEditBtn')?.addEventListener('click',async()=>{$('adminStudentDetailDialog').close();await openAdminEditStudent(s.id);});
   $('adminDetailCopyBtn')?.addEventListener('click',async()=>{
    const txt=`ClassTrack Student Login\nStudent: ${s.display_name||'Student'}\nStudent Code: ${s.student_code||''}\nLogin URL: ${studentLoginUrl()}`;
    const ok=await copyText(txt);
@@ -1127,6 +1287,56 @@ if(el('reportMonth'))el('reportMonth').value=localDate().slice(0,7);
   });
   $('adminStudentDetailDialog').showModal();
  };
+
+ window.openAdminEditStudent=async function(userId){
+  if(!window.__ctIsAdmin)return;
+  const s=adminStudents.find(x=>x.id===userId);
+  if(!s)return;
+  const status=$('adminListStatus');
+  if(status){status.textContent=`Opening ${s.display_name||'student'}'s workspace…`;status.className='save-status';}
+  try{
+   if(!editingStudent){
+    adminOwnWorkspaceCache={data:JSON.parse(JSON.stringify(appData)),revision:cloudRevision};
+   }
+   const remote=await cloudRead(s.id);
+   editingStudent={id:s.id,name:s.display_name||'Student',code:s.student_code||''};
+   if(remote&&remote.data){
+    appData=remote.data;ensureV20Data();
+    cloudRevision=Number(remote.revision)||1;
+   }else{
+    appData={subjects:[],classes:[],schedules:[]};ensureV20Data();
+    cloudRevision=0;
+   }
+   $('ctEditingStudentLabel').textContent=`${editingStudent.name}${editingStudent.code?' ('+editingStudent.code+')':''}`;
+   $('ctEditingStudentBanner')?.classList.add('active');
+   render();
+   showPage('homePage');
+   window.updateStudentWelcomeBanner();
+   setCloud(`Editing ${editingStudent.code||editingStudent.name}`);
+   if(status){status.textContent=`Editing ${editingStudent.name}'s workspace.`;status.className='save-status ok';}
+  }catch(err){
+   if(status){status.textContent='Could not open student workspace: '+err.message;status.className='save-status error';}
+  }
+ };
+
+ window.exitAdminEditStudent=async function(){
+  if(!window.__ctIsAdmin)return;
+  editingStudent=null;
+  $('ctEditingStudentBanner')?.classList.remove('active');
+  if(adminOwnWorkspaceCache){
+   appData=adminOwnWorkspaceCache.data;
+   cloudRevision=adminOwnWorkspaceCache.revision;
+   adminOwnWorkspaceCache=null;
+  }else{
+   appData={subjects:[],classes:[],schedules:[]};ensureV20Data();cloudRevision=0;
+  }
+  render();
+  setCloud('Cloud synced');
+  showPage('adminPage');
+  window.updateStudentWelcomeBanner();
+  await loadAdminStudents();
+ };
+ $('ctExitEditStudentBtn')?.addEventListener('click',exitAdminEditStudent);
 
  window.openAdminResetPassword=function(userId){
   if(!window.__ctIsAdmin)return;
@@ -1182,7 +1392,8 @@ if(el('reportMonth'))el('reportMonth').value=localDate().slice(0,7);
    const orig=btn.textContent;
    btn.textContent=ok?'Copied':'Error';
    setTimeout(()=>{btn.textContent=orig;},1300);
-  }else if(action==='view')openAdminStudentDetail(id);
+  }else if(action==='edit')await openAdminEditStudent(id);
+  else if(action==='view')openAdminStudentDetail(id);
   else if(action==='reset')openAdminResetPassword(id);
   else if(action==='toggle')await adminToggleStudentActive(id,s.is_active===false);
  });
@@ -1257,24 +1468,28 @@ if(el('reportMonth'))el('reportMonth').value=localDate().slice(0,7);
     cloudRevision=0;
     appData={subjects:[],classes:[],schedules:[]};
     ensureV20Data();
+    try{
+     const remote=await cloudRead();
+     if(remote){appData=remote.data;ensureV20Data();cloudRevision=Number(remote.revision)||1;}
+    }catch(_){}
    }else{
-    const local=await readLocal(),remote=await cloudRead();
+    const remote=await cloudRead();
     if(remote){appData=remote.data;ensureV20Data();cloudRevision=Number(remote.revision)||1;}
     else{
      cloudRevision=0;appData={subjects:[],classes:[],schedules:[]};ensureV20Data();
-     if(hasLocalContent(local)&&confirm('Upload existing local records on this device to your student account?')){
-      appData=local;ensureV20Data();await cloudWrite(appData,0);
-     }
     }
    }
    render();
    updateAccountDetailsUI(isAdmin);
-   setCloud('Cloud synced');
+   setCloud(isAdmin?'Cloud synced':'View only');
    showApp(isAdmin);
-   if(isAdmin){showPage('adminPage');await loadAdminStudents();}
-   else{
+   if(isAdmin){
+    showPage('adminPage');
+    window.updateStudentWelcomeBanner();
+    await loadAdminStudents();
+   }else{
     const startPage=appData.settings?.defaultPage||'homePage';
-    showPage(startPage==='adminPage'?'homePage':startPage);
+    showPage(startPage==='adminPage'||startPage==='classPage'?'homePage':startPage);
     window.updateStudentWelcomeBanner();
    }
    setElStatus('ctStudentStatus','');setElStatus('ctAdminStatus','');
@@ -1286,13 +1501,32 @@ if(el('reportMonth'))el('reportMonth').value=localDate().slice(0,7);
   }finally{authBusy=false;}
  }
 
+ // Prevent non-admin students from opening the add/edit class page.
+ if(typeof window.showPage==='function'&&!window.__ctShowPageWrapped){
+  const origShowPage=window.showPage;
+  window.showPage=function(id){
+   if(!window.__ctIsAdmin&&(id==='adminPage'||id==='classPage'))id='homePage';
+   return origShowPage(id);
+  };
+  window.__ctShowPageWrapped=true;
+ }
+
  window.saveData=async function(){
   if(!activeUser||!client)return false;
+  if(!window.__ctIsAdmin){
+   showSaveStatus('View-only account: only administrators can edit records.','error');
+   return false;
+  }
   try{
    await cloudWrite(appData,cloudRevision);
-   const payload=JSON.stringify(appData);
-   try{if(!db)await openDB();const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put(JSON.parse(payload),'appData');localStorage.setItem(STORE,payload);}catch(_){}
-   render();setCloud('Cloud synced');return true;
+   if(!editingStudent){
+    const payload=JSON.stringify(appData);
+    try{if(!db)await openDB();const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put(JSON.parse(payload),'appData');localStorage.setItem(STORE,payload);}catch(_){}
+   }
+   render();
+   setCloud(editingStudent?`Saved · ${editingStudent.code||editingStudent.name}`:'Cloud synced');
+   if(editingStudent)showSaveStatus(`✓ Saved to ${editingStudent.name}'s account.`,'ok');
+   return true;
   }catch(e){window.__classTrackSaveError=e.message;setCloud('Sync error',true);showSaveStatus('Cloud save failed: '+e.message,'error');return false;}
  };
 

@@ -9,6 +9,7 @@ This package preserves the existing ClassTrack 20.0 HTML application and adds a 
 - `supabase-config.js` — public Supabase URL + anon/publishable key placeholders.
 - `supabase-schema.sql` — profiles/workspace tables, RLS policies, atomic revision-checked save function, and profile trigger.
 - `supabase-admin-view-details.sql` — optional RLS policy allowing active administrators to view student attendance percentages and details inside the Admin Console.
+- `supabase-admin-only-edit.sql` — enforces Admin-only edits across `profiles` and `student_workspaces` (read-only for students) and adds `admin_save_student_workspace` so admins can edit any student's workspace directly.
 - `manifest.webmanifest`, `service-worker.js`, `icons/` — installable PWA shell.
 - `privacy.html`, `terms.html` — policy templates; operator details must be completed before public release.
 - `supabase/functions/delete-account/index.ts` — authenticated account-deletion Edge Function.
