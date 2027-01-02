@@ -3,9 +3,12 @@
 This package preserves the existing ClassTrack 20.0 HTML application and adds a Supabase authentication/cloud-storage layer, a PWA manifest/service worker, SQL schema, and deployment documentation. It is a **release candidate**, not yet publicly deployed.
 
 ## Included
-- `index.html` — existing ClassTrack application plus login/signup, sign-out, cloud loading/saving, and explicit first-login migration choice.
+- `index.html` — ClassTrack application with a Portal Chooser landing screen, separate **Student Login** and **Admin Login** views, dedicated Admin Console with student details modal, and student cloud sync.
+- `student.html` — direct entry link to the **Student Login** page (`./index.html?portal=student#student`).
+- `admin.html` — direct entry link to the **Admin Login** page (`./index.html?portal=admin#admin`).
 - `supabase-config.js` — public Supabase URL + anon/publishable key placeholders.
 - `supabase-schema.sql` — profiles/workspace tables, RLS policies, atomic revision-checked save function, and profile trigger.
+- `supabase-admin-view-details.sql` — optional RLS policy allowing active administrators to view student attendance percentages and details inside the Admin Console.
 - `manifest.webmanifest`, `service-worker.js`, `icons/` — installable PWA shell.
 - `privacy.html`, `terms.html` — policy templates; operator details must be completed before public release.
 - `supabase/functions/delete-account/index.ts` — authenticated account-deletion Edge Function.

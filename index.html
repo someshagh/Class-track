@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="description" content="ClassTrack — your personal academic workspace for attendance, timetable, study planning, notes and exams.">
-<meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#4b5bdc"><link rel="manifest" href="./manifest.webmanifest">
+<meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#4b5bdc"><link rel="icon" type="image/svg+xml" href="./icons/icon-192.svg"><link rel="manifest" href="./manifest.webmanifest">
 <title>ClassTrack 20.0 — Student Management System</title>
 <style>
 :root{--bg:#f5f6fa;--white:#fff;--ink:#202638;--muted:#778197;--line:#e7eaf1;--blue:#4b5bdc;--bluebg:#eff0ff;--green:#167b54;--greenbg:#e8f7ef;--red:#bd4350;--redbg:#fff0f1;--amber:#697386;--amberbg:#f1f3f6}
@@ -25,12 +25,190 @@
 </style>
 
 <style>
-.ct-auth-shell{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 10%,#e7eaff 0,transparent 34%),linear-gradient(145deg,#f6f7fc,#edf1fb);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#202638}
-.ct-auth-card{width:min(100%,440px);background:#fff;border:1px solid #e5e9f2;border-radius:22px;padding:28px;box-shadow:0 18px 60px rgba(34,49,91,.12)}
-.ct-auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}.ct-auth-logo{width:46px;height:46px;border-radius:14px;background:#4659d9;color:#fff;display:grid;place-items:center;font-weight:900;font-size:22px}.ct-auth-brand h1{font-size:21px;margin:0}.ct-auth-brand p{font-size:12px;color:#778197;margin:2px 0 0}.ct-auth-card h2{font-size:22px;margin:0 0 5px}.ct-auth-sub{font-size:13px;color:#6f7b91;margin:0 0 20px}.ct-auth-form{display:grid;gap:12px}.ct-auth-form label{display:grid;gap:5px;font-size:12px;font-weight:750}.ct-auth-form input,.ct-auth-form select{width:100%;padding:12px;border:1px solid #dfe4ef;border-radius:10px;font:inherit;background:#fff;color:#202638}.ct-auth-btn{border:0;border-radius:11px;padding:12px 15px;background:#4659d9;color:white;font-weight:800;font:inherit;cursor:pointer}.ct-auth-secondary{border:1px solid #dfe4ef;background:white;color:#34405a;border-radius:10px;padding:10px;font:inherit;font-weight:700;cursor:pointer;width:100%;margin-top:10px}.ct-auth-status{font-size:12px;min-height:18px;color:#64718a;margin:12px 0 0;overflow-wrap:anywhere}.ct-auth-status.error{color:#b42332}.ct-auth-status.ok{color:#167b54}.ct-auth-privacy{font-size:11px;line-height:1.55;color:#7b8598;margin-top:18px}.ct-auth-hidden{display:none!important}.ct-accountbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#eef1ff;border:1px solid #dfe4ff;border-radius:12px;padding:9px 12px;margin-bottom:14px;font-size:12px}.ct-accountbar button{border:1px solid #cfd5ee;background:#fff;border-radius:8px;padding:6px 10px;font-weight:750}.ct-cloud-indicator{color:#276749;font-weight:750}.ct-config-warning{padding:12px;border-radius:10px;background:#fff6df;color:#775300;font-size:12px;line-height:1.5;margin:12px 0}
-.app{display:none}body.ct-authenticated .app{display:block}
-.admin-student-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--white)}
-.admin-badge-active{background:var(--greenbg);color:var(--green)}.admin-badge-disabled{background:var(--redbg);color:var(--red)}
+:root{--admin:#0f6e6e;--admin-hover:#0b5656;--admin-bg:#e6f4f4;--admin-line:#bfe0e0}
+.ct-auth-shell{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(circle at 12% 10%,#e4e8ff 0,transparent 38%),radial-gradient(circle at 88% 85%,#dff1f1 0,transparent 38%),linear-gradient(145deg,#f6f8fc,#edf1f8);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#1c2536}
+.ct-auth-wrap{width:min(100%,860px);display:grid;gap:20px}
+.ct-auth-wrap.narrow{width:min(100%,460px)}
+.ct-auth-header{text-align:center;display:grid;justify-items:center;gap:8px}
+.ct-auth-brand{display:inline-flex;align-items:center;gap:12px}
+.ct-auth-logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#4659d9,#2f40b5);color:#fff;display:grid;place-items:center;font-weight:900;font-size:23px;box-shadow:0 10px 24px rgba(70,89,217,.26)}
+.ct-auth-logo.admin{background:linear-gradient(135deg,#0f6e6e,#094b4b);box-shadow:0 10px 24px rgba(15,110,110,.26)}
+.ct-auth-brand-text{text-align:left}
+.ct-auth-brand-text h1{font-size:24px;margin:0;letter-spacing:-.02em}
+.ct-auth-brand-text p{font-size:13px;color:#647087;margin:2px 0 0}
+.ct-portal-intro{font-size:15px;color:#526079;margin:2px 0 0;max-width:520px}
+.ct-portal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ct-portal-card{background:#fff;border:1px solid #e1e6f0;border-radius:20px;padding:28px 24px;box-shadow:0 14px 40px rgba(24,38,70,.07);display:flex;flex-direction:column;gap:14px;text-align:left;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.ct-portal-card:hover{transform:translateY(-2px);box-shadow:0 18px 46px rgba(24,38,70,.11)}
+.ct-portal-card.student:hover{border-color:#b7c1ff}
+.ct-portal-card.admin:hover{border-color:#8ecbcb}
+.ct-portal-icon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:24px;font-weight:800}
+.ct-portal-card.student .ct-portal-icon{background:#edf0ff;color:#4659d9}
+.ct-portal-card.admin .ct-portal-icon{background:#e6f4f4;color:#0f6e6e}
+.ct-portal-badge{display:inline-flex;width:max-content;align-items:center;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.ct-portal-badge.student{background:#edf0ff;color:#3d4fc8}
+.ct-portal-badge.admin{background:#e6f4f4;color:#0f6e6e}
+.ct-portal-card h2{font-size:22px;margin:0;letter-spacing:-.01em}
+.ct-portal-card p{font-size:14px;color:#5e6b82;margin:0;line-height:1.55}
+.ct-portal-list{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:13px;color:#4a5770}
+.ct-portal-list li{display:flex;align-items:center;gap:8px}
+.ct-portal-list li::before{content:"✓";font-weight:900;font-size:12px}
+.ct-portal-card.student .ct-portal-list li::before{color:#4659d9}
+.ct-portal-card.admin .ct-portal-list li::before{color:#0f6e6e}
+.ct-portal-cta{margin-top:auto;border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:800;font-size:15px;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:background .15s ease}
+.ct-portal-cta.student{background:#4659d9}
+.ct-portal-cta.student:hover{background:#3748c4}
+.ct-portal-cta.admin{background:#0f6e6e}
+.ct-portal-cta.admin:hover{background:#0b5656}
+.ct-auth-card{width:100%;background:#fff;border:1px solid #e1e6f0;border-radius:22px;padding:28px 26px;box-shadow:0 18px 52px rgba(24,38,70,.09)}
+.ct-auth-card.student-card{border-top:4px solid #4659d9}
+.ct-auth-card.admin-card{border-top:4px solid #0f6e6e}
+.ct-auth-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ct-back-link{border:0;background:transparent;color:#5a667e;font-size:13px;font-weight:700;padding:4px 0;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.ct-back-link:hover{color:#1c2536}
+.ct-auth-card h2{font-size:23px;margin:4px 0 6px;letter-spacing:-.015em}
+.ct-auth-sub{font-size:13.5px;color:#637087;margin:0 0 20px;line-height:1.5}
+.ct-auth-form{display:grid;gap:14px}
+.ct-auth-form label{display:grid;gap:6px;font-size:13px;font-weight:750;color:#2e3a52}
+.ct-auth-form input{width:100%;padding:12px 13px;border:1px solid #d5dce9;border-radius:11px;font:inherit;background:#fff;color:#1c2536;transition:border-color .15s ease,box-shadow .15s ease}
+.ct-auth-form input:focus{outline:0;border-color:#4659d9;box-shadow:0 0 0 3px rgba(70,89,217,.14)}
+.admin-card .ct-auth-form input:focus{border-color:#0f6e6e;box-shadow:0 0 0 3px rgba(15,110,110,.14)}
+.ct-input-hint{font-size:11.5px;font-weight:500;color:#717e94}
+.ct-pass-wrap{position:relative;display:flex;align-items:center}
+.ct-pass-wrap input{padding-right:66px}
+.ct-pass-toggle{position:absolute;right:8px;border:0;background:#f0f3f9;color:#41506b;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:750;cursor:pointer}
+.ct-pass-toggle:hover{background:#e2e7f2}
+.ct-auth-btn{border:0;border-radius:12px;padding:13px 16px;background:#4659d9;color:#fff;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer;transition:background .15s ease}
+.ct-auth-btn:hover{background:#3748c4}
+.ct-auth-btn.admin{background:#0f6e6e}
+.ct-auth-btn.admin:hover{background:#0b5656}
+.ct-auth-btn:disabled{opacity:.55;cursor:not-allowed}
+.ct-auth-secondary{border:1px solid #dbe1ec;background:#f8fafd;color:#34405a;border-radius:10px;padding:10px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;width:100%;margin-top:10px}
+.ct-auth-secondary:hover{background:#eef2f8}
+.ct-auth-switch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid #ebeef5;font-size:12.5px;color:#647087;flex-wrap:wrap}
+.ct-auth-link{border:0;background:transparent;color:#4659d9;font:inherit;font-weight:750;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px}
+.ct-auth-link.admin{color:#0f6e6e}
+.ct-auth-status{font-size:13px;min-height:18px;color:#54627a;margin:12px 0 0;overflow-wrap:anywhere;line-height:1.45}
+.ct-auth-status.error{color:#b42332;background:#fff1f2;border:1px solid #f7c7cd;padding:10px 12px;border-radius:10px}
+.ct-auth-status.ok{color:#116944;background:#ebf9f1;border:1px solid #b6e5cc;padding:10px 12px;border-radius:10px}
+.ct-auth-status:empty{display:none}
+.ct-auth-footer{text-align:center;font-size:12px;color:#738096;line-height:1.6}
+.ct-auth-footer a{color:#4659d9;font-weight:650}
+.ct-auth-hidden{display:none!important}
+.ct-config-warning{padding:13px 14px;border-radius:12px;background:#fff6df;border:1px solid #eed692;color:#6f4d00;font-size:13px;line-height:1.5;margin:8px 0}
+.ct-portal-links-bar{text-align:center;font-size:12px;color:#738096}
+.ct-portal-links-bar a{color:#4a5875;text-decoration:none;font-weight:650;margin:0 6px}
+.ct-portal-links-bar a:hover{text-decoration:underline}
+
+.app{display:none}
+body.ct-authenticated .app{display:block}
+.ct-accountbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 15px;margin-bottom:14px;font-size:13px;flex-wrap:wrap;box-shadow:0 4px 16px rgba(24,38,70,.04)}
+.ct-accountbar.is-admin{background:#f0f9f9;border-color:var(--admin-line)}
+.ct-account-id{display:flex;align-items:center;gap:9px;flex-wrap:wrap;min-width:0}
+.ct-role-pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;letter-spacing:.02em}
+.ct-role-pill.student{background:var(--bluebg);color:var(--blue)}
+.ct-role-pill.admin{background:var(--admin-bg);color:var(--admin)}
+.ct-cloud-indicator{display:inline-flex;align-items:center;gap:5px;color:#1b7348;font-weight:700;font-size:12px}
+.ct-cloud-indicator.err{color:#b42332}
+.ct-account-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ct-accountbar button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:7px 12px;font-size:12.5px;font-weight:700}
+.ct-accountbar button:hover{background:#f4f6fb}
+.ct-student-only{}
+body.ct-role-admin .ct-student-only{display:none!important}
+body.ct-role-admin .logo{background:var(--admin)}
+body.ct-role-admin .v20-kicker{color:var(--admin)}
+body.ct-role-admin .v20-tag{background:var(--admin-bg);color:var(--admin)}
+body.ct-role-admin .v20-nav .tab.active{background:var(--admin);border-color:var(--admin)}
+.ct-admin-only{display:none}
+body.ct-role-admin .ct-admin-only{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.ct-welcome-card{display:flex;justify-content:space-between;align-items:center;gap:14px;background:linear-gradient(120deg,#edf0ff 0%,#f7f8ff 100%);border:1px solid #d9dfff;border-radius:15px;padding:15px 18px;margin-bottom:14px;flex-wrap:wrap}
+.ct-welcome-card h2{margin:0;font-size:18px;color:#1c2536}
+.ct-welcome-card p{margin:3px 0 0;font-size:13px;color:#515f78}
+.ct-welcome-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ct-info-pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 11px;background:#fff;border:1px solid #d8deee;font-size:12px;font-weight:750;color:#2c3954}
+
+.ct-profile-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.ct-profile-kv{border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:var(--bg)}
+.ct-profile-kv small{display:block;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.ct-profile-kv strong{display:block;font-size:14px;margin-top:3px;word-break:break-word}
+.ct-danger-zone{border:1px solid #f0c2c6;background:#fff8f8}
+.ct-danger-zone h2{color:#a82f3b}
+
+.admin-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.admin-kpi{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:15px}
+.admin-kpi small{display:block;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.admin-kpi strong{display:block;font-size:28px;margin:4px 0 2px;line-height:1.15}
+.admin-kpi span{font-size:12px;color:var(--muted)}
+.admin-kpi.teal strong{color:var(--admin)}
+.admin-kpi.green strong{color:var(--green)}
+.admin-kpi.red strong{color:var(--red)}
+.admin-created-box{margin-top:12px;border:1px solid #9fd4ba;background:#eefaf3;border-radius:12px;padding:14px;display:grid;gap:8px}
+.admin-created-box b{color:#126a43}
+.admin-created-creds{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;background:#fff;border:1px solid #cdebd9;border-radius:9px;padding:10px 12px}
+.admin-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+.admin-table{width:100%;border-collapse:collapse;font-size:13px;min-width:680px}
+.admin-table th,.admin-table td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+.admin-table th{background:#f7f9fc;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.admin-table tr:last-child td{border-bottom:0}
+.admin-table tbody tr:hover{background:#f9fbfe}
+.admin-student-name{font-weight:750;font-size:14px;color:var(--ink);display:block}
+.admin-student-sub{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:2px}
+.admin-code-chip{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-weight:700;background:#eef2f8;color:#27344d;border:1px solid #d9e1ee;border-radius:7px;padding:3px 7px}
+.admin-badge-active{background:var(--greenbg);color:var(--green)}
+.admin-badge-disabled{background:var(--redbg);color:var(--red)}
+.admin-mini-bar{width:96px;height:6px;background:#e8edf5;border-radius:99px;overflow:hidden;margin-top:4px}
+.admin-mini-bar i{display:block;height:100%;background:#9aa3b2}
+.admin-mini-bar i.good{background:#1c9c5e}
+.admin-mini-bar i.low{background:#d4404d}
+.admin-rls-note{margin-top:10px;padding:11px 13px;border-radius:11px;background:#f4f8ff;border:1px solid #d3e0fa;color:#2c436e;font-size:12.5px;line-height:1.5}
+.admin-rls-note summary{cursor:pointer;font-weight:750}
+.admin-rls-note pre{margin:8px 0 0;padding:10px;border-radius:8px;background:#1a2234;color:#e7edf8;font-size:11.5px;overflow-x:auto;line-height:1.45}
+.admin-detail-dialog{border:0;border-radius:20px;padding:0;width:min(95vw,760px);max-height:90vh;box-shadow:0 24px 70px rgba(15,24,45,.32);color:var(--ink);background:var(--white)}
+.admin-detail-dialog::backdrop{background:rgba(15,22,38,.52);backdrop-filter:blur(3px)}
+.admin-detail-inner{padding:22px;display:grid;gap:14px;overflow-y:auto;max-height:90vh}
+.admin-detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.admin-detail-head h2{margin:0;font-size:20px}
+.admin-detail-head p{margin:3px 0 0;font-size:13px;color:var(--muted)}
+.admin-detail-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.admin-detail-kpi{border:1px solid var(--line);border-radius:11px;padding:11px;background:var(--bg)}
+.admin-detail-kpi small{display:block;font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase}
+.admin-detail-kpi strong{display:block;font-size:21px;margin-top:2px}
+.btn.admin-primary{background:var(--admin);border-color:var(--admin);color:#fff}
+.btn.admin-primary:hover{background:var(--admin-hover)}
+.btn.sm{padding:6px 10px;font-size:12px;border-radius:8px}
+.admin-inline-pass{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.admin-inline-pass .ct-pass-wrap{flex:1;min-width:200px}
+
+.dark .ct-auth-shell{background:radial-gradient(circle at 15% 10%,#1f2648 0,transparent 40%),radial-gradient(circle at 85% 85%,#133136 0,transparent 40%),linear-gradient(145deg,#0f141e,#151c29);color:var(--ink)}
+.dark .ct-portal-card,.dark .ct-auth-card,.dark .ct-accountbar,.dark .admin-detail-dialog,.dark .data-dialog,.dark .header{background:var(--white);border-color:var(--line);color:var(--ink)}
+.dark .ct-portal-card p,.dark .ct-portal-list,.dark .ct-portal-intro,.dark .ct-auth-sub,.dark .ct-auth-brand-text p,.dark .ct-back-link,.dark .ct-auth-switch-row,.dark .ct-auth-footer{color:var(--muted)}
+.dark .ct-auth-form label{color:var(--ink)}
+.dark .ct-auth-form input,.dark .admin-detail-dialog input,.dark .data-dialog select{background:#222b3a;border-color:var(--line);color:var(--ink)}
+.dark .ct-auth-secondary,.dark .ct-pass-toggle,.dark .ct-accountbar button,.dark .admin-code-chip{background:#252f42;border-color:var(--line);color:var(--ink)}
+.dark .ct-accountbar.is-admin{background:#132a2c;border-color:#234e50}
+.dark .ct-welcome-card{background:linear-gradient(120deg,#1f2744,#1b2232);border-color:#333f62}
+.dark .ct-welcome-card h2{color:var(--ink)}
+.dark .ct-welcome-card p{color:var(--muted)}
+.dark .ct-info-pill{background:#252f42;border-color:var(--line);color:var(--ink)}
+.dark .admin-table th{background:#222a3a;color:var(--muted)}
+.dark .admin-table tbody tr:hover{background:#202838}
+.dark .admin-rls-note{background:#1a2538;border-color:#2c3f63;color:#c7d8f7}
+.dark .admin-created-box{background:#123026;border-color:#28684e}
+.dark .admin-created-creds{background:#182433;border-color:#28684e;color:var(--ink)}
+.dark .ct-danger-zone{background:#301d21;border-color:#633138}
+.dark .ct-auth-switch-row{border-top-color:var(--line)}
+
+@media(max-width:760px){
+ .ct-portal-grid{grid-template-columns:1fr}
+ .admin-kpis,.admin-detail-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .ct-auth-card,.ct-portal-card{padding:22px 18px}
+ .ct-accountbar{flex-direction:column;align-items:flex-start}
+ .ct-account-actions{width:100%;justify-content:flex-end}
+ .admin-inline-pass{flex-direction:column;align-items:stretch}
+}
 </style>
 
 <style>
@@ -43,31 +221,176 @@ body{background:linear-gradient(135deg,#f5f7fc 0%,#eff2f9 100%);color:var(--ink)
 </head>
 <body>
 <section id="ctAuthShell" class="ct-auth-shell" aria-label="ClassTrack account access">
- <div class="ct-auth-card">
-  <div class="ct-auth-brand"><div class="ct-auth-logo">C</div><div><h1>ClassTrack</h1><p>Your complete academic workspace</p></div></div>
+ <!-- Portal chooser landing screen -->
+ <div id="ctPortalChooser" class="ct-auth-wrap">
+  <div class="ct-auth-header">
+   <div class="ct-auth-brand">
+    <div class="ct-auth-logo">C</div>
+    <div class="ct-auth-brand-text">
+     <h1>ClassTrack</h1>
+     <p>Class Attendance &amp; Academic Tracker</p>
+    </div>
+   </div>
+   <p class="ct-portal-intro">Choose your login portal below to continue.</p>
+  </div>
   <div id="ctConfigWarning" class="ct-config-warning ct-auth-hidden">Cloud setup is not complete. Add your Supabase project URL and publishable anon key in <b>supabase-config.js</b>, then deploy again. Never add a service-role key here.</div>
-  <h2 id="ctAuthTitle">Welcome back</h2><p id="ctAuthSubtitle" class="ct-auth-sub">Sign in to access your private academic workspace.</p>
-  <form id="ctAuthForm" class="ct-auth-form">
-   <label id="ctLoginRoleLabel">Sign in as<select id="ctLoginRole"><option value="student">Student</option><option value="admin">Administrator</option></select></label>
-   <label id="ctLoginIdLabel">Student code<input id="ctAuthEmail" type="text" autocomplete="username" required maxlength="254" placeholder="Enter your unique student code"></label>
-   <label id="ctPasswordLabel">Password<input id="ctAuthPassword" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="At least 8 characters"></label>
-   <button id="ctAuthSubmit" class="ct-auth-btn" type="submit">Sign in</button>
-  </form>
-  <button id="ctForgot" class="ct-auth-secondary ct-auth-hidden" type="button">Forgot password?</button>
-  <p id="ctAuthStatus" class="ct-auth-status" role="status" aria-live="polite"></p>
-  <p class="ct-auth-privacy">Student accounts are created by your administrator. Other students cannot access your records. Read <a href="./privacy.html" target="_blank" rel="noopener">Privacy &amp; data policy</a>.</p>
+  <div class="ct-portal-grid" id="ctPortalGrid">
+   <div class="ct-portal-card student">
+    <div class="ct-portal-icon" aria-hidden="true">🎓</div>
+    <span class="ct-portal-badge student">Student Portal</span>
+    <h2>Student Login</h2>
+    <p>Sign in with your unique Student Code to track your classes and view your personal attendance details.</p>
+    <ul class="ct-portal-list">
+     <li>Daily attendance &amp; percentage rate</li>
+     <li>Subject-wise summary &amp; calendar</li>
+     <li>Timetable, notes, tasks &amp; exams</li>
+    </ul>
+    <button type="button" class="ct-portal-cta student" id="ctOpenStudentLogin">Student Login →</button>
+   </div>
+   <div class="ct-portal-card admin">
+    <div class="ct-portal-icon" aria-hidden="true">🛡️</div>
+    <span class="ct-portal-badge admin">Administrator Portal</span>
+    <h2>Admin Login</h2>
+    <p>Sign in with your Administrator Email to create student accounts, inspect details, and manage access.</p>
+    <ul class="ct-portal-list">
+     <li>Create students with unique login codes</li>
+     <li>View full student directory &amp; details</li>
+     <li>Reset passwords or disable accounts</li>
+    </ul>
+    <button type="button" class="ct-portal-cta admin" id="ctOpenAdminLogin">Admin Login →</button>
+   </div>
+  </div>
+  <p class="ct-portal-links-bar">Direct links: <a href="./student.html">Student Login Page</a> · <a href="./admin.html">Admin Login Page</a> · <a href="./privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
+ </div>
+
+ <!-- Dedicated Student Login -->
+ <div id="ctStudentLoginView" class="ct-auth-wrap narrow ct-auth-hidden">
+  <div class="ct-auth-card student-card">
+   <div class="ct-auth-card-top">
+    <button type="button" class="ct-back-link" data-portal-back>← All portals</button>
+    <span class="ct-portal-badge student">Student Portal</span>
+   </div>
+   <div class="ct-auth-brand" style="margin-bottom:16px">
+    <div class="ct-auth-logo">🎓</div>
+    <div class="ct-auth-brand-text">
+     <h1>Student Login</h1>
+     <p>ClassTrack Attendance Tracker</p>
+    </div>
+   </div>
+   <h2>Sign in to your account</h2>
+   <p class="ct-auth-sub">Enter the Student Code and password given to you by your administrator.</p>
+   <form id="ctStudentForm" class="ct-auth-form">
+    <label for="ctStudentCode">Student Code
+     <input id="ctStudentCode" type="text" autocomplete="username" autocapitalize="characters" spellcheck="false" required maxlength="24" placeholder="e.g. BCA-2026-01">
+     <span class="ct-input-hint">Use your assigned code (letters, numbers, or hyphens).</span>
+    </label>
+    <label for="ctStudentPassword">Password
+     <div class="ct-pass-wrap">
+      <input id="ctStudentPassword" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="Enter your password">
+      <button type="button" class="ct-pass-toggle" data-toggle-pass="ctStudentPassword" aria-label="Show password">Show</button>
+     </div>
+    </label>
+    <button id="ctStudentSubmit" class="ct-auth-btn" type="submit">Sign in as Student</button>
+   </form>
+   <p id="ctStudentStatus" class="ct-auth-status" role="status" aria-live="polite"></p>
+   <div class="ct-auth-switch-row">
+    <span>Are you an administrator?</span>
+    <button type="button" class="ct-auth-link admin" id="ctSwitchToAdmin">Go to Admin Login</button>
+   </div>
+  </div>
+  <p class="ct-auth-footer">Forgot your password or need a Student Code? Contact your administrator.<br><a href="./privacy.html" target="_blank" rel="noopener">Privacy &amp; data policy</a></p>
+ </div>
+
+ <!-- Dedicated Admin Login -->
+ <div id="ctAdminLoginView" class="ct-auth-wrap narrow ct-auth-hidden">
+  <div class="ct-auth-card admin-card">
+   <div class="ct-auth-card-top">
+    <button type="button" class="ct-back-link" data-portal-back>← All portals</button>
+    <span class="ct-portal-badge admin">Administrator Portal</span>
+   </div>
+   <div class="ct-auth-brand" style="margin-bottom:16px">
+    <div class="ct-auth-logo admin">🛡️</div>
+    <div class="ct-auth-brand-text">
+     <h1>Admin Login</h1>
+     <p>ClassTrack Management Console</p>
+    </div>
+   </div>
+   <h2>Administrator Sign In</h2>
+   <p class="ct-auth-sub">Sign in with your administrator email to manage students and review class details.</p>
+   <form id="ctAdminForm" class="ct-auth-form">
+    <label for="ctAdminEmail">Administrator Email
+     <input id="ctAdminEmail" type="email" autocomplete="email" required maxlength="254" placeholder="admin@example.com">
+    </label>
+    <label for="ctAdminPassword">Password
+     <div class="ct-pass-wrap">
+      <input id="ctAdminPassword" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="Enter your password">
+      <button type="button" class="ct-pass-toggle" data-toggle-pass="ctAdminPassword" aria-label="Show password">Show</button>
+     </div>
+    </label>
+    <button id="ctAdminSubmit" class="ct-auth-btn admin" type="submit">Sign in as Admin</button>
+   </form>
+   <button id="ctForgot" class="ct-auth-secondary" type="button">Forgot admin password?</button>
+   <p id="ctAdminStatus" class="ct-auth-status" role="status" aria-live="polite"></p>
+   <div class="ct-auth-switch-row">
+    <span>Are you a student?</span>
+    <button type="button" class="ct-auth-link" id="ctSwitchToStudent">Go to Student Login</button>
+   </div>
+  </div>
+  <p class="ct-auth-footer">Administrator access is strictly restricted.<br><a href="./privacy.html" target="_blank" rel="noopener">Privacy &amp; data policy</a></p>
+ </div>
+
+ <!-- Password Recovery View -->
+ <div id="ctResetView" class="ct-auth-wrap narrow ct-auth-hidden">
+  <div class="ct-auth-card admin-card">
+   <div class="ct-auth-card-top">
+    <span class="ct-portal-badge admin">Password Recovery</span>
+   </div>
+   <h2>Set a new password</h2>
+   <p class="ct-auth-sub">Choose a strong new password (at least 8 characters) for your administrator account.</p>
+   <form id="ctResetForm" class="ct-auth-form">
+    <label for="ctResetPassword">New Password
+     <div class="ct-pass-wrap">
+      <input id="ctResetPassword" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="At least 8 characters">
+      <button type="button" class="ct-pass-toggle" data-toggle-pass="ctResetPassword" aria-label="Show password">Show</button>
+     </div>
+    </label>
+    <label for="ctResetConfirm">Confirm New Password
+     <input id="ctResetConfirm" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="Re-enter your new password">
+    </label>
+    <button id="ctResetSubmit" class="ct-auth-btn admin" type="submit">Update password</button>
+   </form>
+   <p id="ctResetStatus" class="ct-auth-status" role="status" aria-live="polite"></p>
+   <div class="ct-auth-switch-row">
+    <span>Changed your mind?</span>
+    <button type="button" class="ct-auth-link admin" data-portal-back>Back to login</button>
+   </div>
+  </div>
  </div>
 </section>
 
 <div class="app">
- <div class="ct-accountbar"><span>Signed in as <b id="ctAccountEmail"></b> · <span class="ct-cloud-indicator" id="ctCloudState">Cloud connected</span></span><div style="display:flex;gap:7px;flex-wrap:wrap"><button id="ctDeleteAccount" type="button">Delete account</button><button id="ctSignOut" type="button">Sign out</button></div></div>
- <header class="header"><div class="brand"><div class="logo">✓</div><div><h1>ClassTrack <span style="font-size:12px;color:var(--muted);font-weight:700">20.0</span></h1><p>Your complete academic workspace</p></div></div>
+ <div class="ct-accountbar" id="ctAccountBar">
+  <div class="ct-account-id">
+   <span class="ct-role-pill student" id="ctRolePill">Student</span>
+   <span>Signed in as <b id="ctAccountEmail"></b></span>
+   <span class="ct-cloud-indicator" id="ctCloudState">● Cloud connected</span>
+  </div>
+  <div class="ct-account-actions">
+   <button class="ct-student-only" type="button" onclick="showPage('profilePage')">My profile</button>
+   <button id="ctSignOut" type="button">Sign out</button>
+  </div>
+ </div>
+ <header class="header"><div class="brand"><div class="logo" id="ctBrandLogo">✓</div><div><h1>ClassTrack <span style="font-size:12px;color:var(--muted);font-weight:700">20.0</span></h1><p id="ctHeaderSubtitle">Your complete academic workspace</p></div></div>
  <div class="overview-actions">
-  <div class="primary-actions">
+  <div class="primary-actions ct-student-only">
     <button class="btn attendance-action" onclick="markToday()"><span class="action-icon">✓</span><span><b>Mark attendance</b><small>Record today's class</small></span></button>
     <button class="btn primary add-action" onclick="newClass()"><span class="action-icon">＋</span><span><b>Add class / notes</b><small>Save a class or class notes</small></span></button>
   </div>
-  <details class="more-menu"><summary aria-label="More options" title="More options"><span>⋮</span></summary><div class="more-menu-list">
+  <div class="ct-admin-only">
+    <button class="btn admin-primary" type="button" onclick="focusAdminCreate()">＋ Add Student</button>
+    <button class="btn" type="button" onclick="loadAdminStudents()">↻ Refresh</button>
+  </div>
+  <details class="more-menu ct-student-only"><summary aria-label="More options" title="More options"><span>⋮</span></summary><div class="more-menu-list">
     <button type="button" onclick="showPage('subjectPage');this.closest('details').open=false">Manage subjects <span id="count">0/10</span></button>
     <button type="button" onclick="exportData();this.closest('details').open=false">Export backup</button>
     <button type="button" onclick="document.getElementById('backupFile').click();this.closest('details').open=false">Import backup</button>
@@ -76,24 +399,24 @@ body{background:linear-gradient(135deg,#f5f7fc 0%,#eff2f9 100%);color:var(--ink)
   <input id="backupFile" type="file" accept=".json,application/json" hidden onchange="importData(event)">
   <button class="btn theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode">☾ Dark mode</button>
  </div></header>
- <p id="globalSaveStatus" class="save-status" aria-live="polite">Your private ClassTrack cloud workspace is active. Changes sync when saved.</p>
- <div class="workspace-label">ACADEMIC WORKSPACE</div>
+ <p id="globalSaveStatus" class="save-status ct-student-only" aria-live="polite">Your private ClassTrack cloud workspace is active. Changes sync when saved.</p>
+ <div class="workspace-label" id="ctWorkspaceLabel">ACADEMIC WORKSPACE</div>
  <nav class="tabs v20-nav" aria-label="Main navigation">
-  <button class="tab active" id="tabHome" onclick="showPage('homePage')">▦ Overview</button>
-  <button class="tab" id="tabCalendar" onclick="showPage('calendarPage')">▦ Calendar</button>
-  <button class="tab" id="tabRecords" onclick="showPage('recordsPage')">☷ Attendance</button>
-  <button class="tab" id="tabSubjects" onclick="showPage('subjectPage')">▤ Subjects</button>
-  <button class="tab" id="tabAnalytics" onclick="showPage('analyticsPage')">⌁ Performance</button>
-  <button class="tab" id="tabTimetable" onclick="showPage('plannerPage')">▦ Timetable</button>
-  <button class="tab" id="tabStudy" onclick="showPage('studyPage')">✓ Study planner</button>
-  <button class="tab" id="tabNotes" onclick="showPage('notesPage')">▤ Study notes</button>
-  <button class="tab" id="tabExams" onclick="showPage('examsPage')">▣ Exams</button>
-  <button class="tab" id="tabAssistant" onclick="showPage('assistantPage')">✦ AI study assistant</button>
-  <button class="tab" id="tabProfile" onclick="showPage('profilePage')">◉ Student profile</button>
+  <button class="tab active ct-student-only" id="tabHome" onclick="showPage('homePage')">▦ Overview</button>
+  <button class="tab ct-student-only" id="tabCalendar" onclick="showPage('calendarPage')">▦ Calendar</button>
+  <button class="tab ct-student-only" id="tabRecords" onclick="showPage('recordsPage')">☷ Attendance</button>
+  <button class="tab ct-student-only" id="tabSubjects" onclick="showPage('subjectPage')">▤ Subjects</button>
+  <button class="tab ct-student-only" id="tabAnalytics" onclick="showPage('analyticsPage')">⌁ Performance</button>
+  <button class="tab ct-student-only" id="tabTimetable" onclick="showPage('plannerPage')">▦ Timetable</button>
+  <button class="tab ct-student-only" id="tabStudy" onclick="showPage('studyPage')">✓ Study planner</button>
+  <button class="tab ct-student-only" id="tabNotes" onclick="showPage('notesPage')">▤ Study notes</button>
+  <button class="tab ct-student-only" id="tabExams" onclick="showPage('examsPage')">▣ Exams</button>
+  <button class="tab ct-student-only" id="tabAssistant" onclick="showPage('assistantPage')">✦ AI study assistant</button>
+  <button class="tab ct-student-only" id="tabProfile" onclick="showPage('profilePage')">◉ Student profile</button>
   <button class="tab hidden" id="tabAdmin" onclick="showPage('adminPage')">🛡 Student management</button>
  </nav>
 
- <section id="homePage"><div class="stats" data-dashboard-widget="stats"><div class="stat"><small>CLASSES CONDUCTED</small><strong id="held">0</strong><span>Present + absent</span></div><div class="stat"><small>ATTENDED</small><strong id="present">0</strong><span>Classes you attended</span></div><div class="stat"><small>ABSENT</small><strong id="absent">0</strong><span>Classes you missed</span></div><div class="stat"><small>ATTENDANCE RATE</small><strong id="rate">—</strong><span>Present ÷ conducted classes</span></div></div><p class="hint" style="margin:0 0 15px">Your dashboard counts completed classes only. Upcoming classes are planned separately and count after you mark them completed.</p><div class="panel" data-dashboard-widget="today"><div class="panelhead"><div><h2>Today's timetable</h2><p class="hint" id="todayTimetableDate">Classes scheduled for today</p></div><div class="actions"><button class="btn" id="quickModeButton" onclick="toggleQuickAttendance()">Quick attendance: ON</button><button class="btn" onclick="showPage('plannerPage')">Manage timetable</button></div></div><div class="list" id="dailyTimetable"></div><div class="reminder-controls"><span class="hint" id="reminderStatus">Reminders work while this page is open in Chrome.</span><div class="reminder-actions"><label class="hint" for="reminderLead">Remind me</label><select id="reminderLead" onchange="saveReminderLead(this.value)"><option value="5">5 min before</option><option value="10" selected>10 min before</option><option value="15">15 min before</option><option value="30">30 min before</option></select><button class="btn" onclick="enableReminders()">Enable reminders</button></div></div></div><div class="columns" style="margin-top:15px" data-dashboard-widget="subjects"><div class="panel"><div class="panelhead"><h2>My subjects</h2><span class="hint">Tap a subject to view its attendance</span></div><div class="subjects" id="homeSubjects"></div></div><div class="panel"><div class="panelhead"><h2 id="recentTitle">Recent classes</h2><button class="btn" onclick="showPage('recordsPage')">View all</button></div><div class="list" id="recent"></div></div></div></section>
+ <section id="homePage"><div class="ct-welcome-card" id="ctStudentWelcome"><div><h2 id="ctWelcomeTitle">Welcome back</h2><p id="ctWelcomeHint">Track your daily attendance and subject percentages at a glance.</p></div><div class="ct-welcome-meta" id="ctWelcomeMeta"></div></div><div class="stats" data-dashboard-widget="stats"><div class="stat"><small>CLASSES CONDUCTED</small><strong id="held">0</strong><span>Present + absent</span></div><div class="stat"><small>ATTENDED</small><strong id="present">0</strong><span>Classes you attended</span></div><div class="stat"><small>ABSENT</small><strong id="absent">0</strong><span>Classes you missed</span></div><div class="stat"><small>ATTENDANCE RATE</small><strong id="rate">—</strong><span>Present ÷ conducted classes</span></div></div><p class="hint" style="margin:0 0 15px">Your dashboard counts completed classes only. Upcoming classes are planned separately and count after you mark them completed.</p><div class="panel" data-dashboard-widget="today"><div class="panelhead"><div><h2>Today's timetable</h2><p class="hint" id="todayTimetableDate">Classes scheduled for today</p></div><div class="actions"><button class="btn" id="quickModeButton" onclick="toggleQuickAttendance()">Quick attendance: ON</button><button class="btn" onclick="showPage('plannerPage')">Manage timetable</button></div></div><div class="list" id="dailyTimetable"></div><div class="reminder-controls"><span class="hint" id="reminderStatus">Reminders work while this page is open in Chrome.</span><div class="reminder-actions"><label class="hint" for="reminderLead">Remind me</label><select id="reminderLead" onchange="saveReminderLead(this.value)"><option value="5">5 min before</option><option value="10" selected>10 min before</option><option value="15">15 min before</option><option value="30">30 min before</option></select><button class="btn" onclick="enableReminders()">Enable reminders</button></div></div></div><div class="columns" style="margin-top:15px" data-dashboard-widget="subjects"><div class="panel"><div class="panelhead"><h2>My subjects</h2><span class="hint">Tap a subject to view its attendance</span></div><div class="subjects" id="homeSubjects"></div></div><div class="panel"><div class="panelhead"><h2 id="recentTitle">Recent classes</h2><button class="btn" onclick="showPage('recordsPage')">View all</button></div><div class="list" id="recent"></div></div></div></section>
  <section id="subjectPage" class="hidden"><div class="panel"><div class="panelhead"><h2>Manage subjects</h2><b id="subjectTotal" class="hint">0 of 10 added</b></div><div class="field subject-semester-field"><label for="subjectSemester">Assign new subject to semester</label><select id="subjectSemester"><option value="">Unassigned</option></select></div><div class="subject-add"><input id="subjectInput" placeholder="Enter subject name (e.g. Mathematics)" maxlength="50" autocomplete="off"><button class="btn primary" id="addSubjectButton" type="button" onclick="addSubject()">＋ Add subject</button></div><div id="subjectMessage" class="hint" aria-live="polite"></div><div id="manageSubjectList"></div><div class="panel semester-manager" style="margin-top:16px"><div class="panelhead"><div><h2>Semester management</h2></div></div><form id="semesterForm" class="formgrid"><div class="field"><label for="semesterName">Semester name</label><input id="semesterName" maxlength="50" required></div><div class="field"><label for="semesterStart">Start date</label><input id="semesterStart" type="date"></div><div class="field"><label for="semesterEnd">End date</label><input id="semesterEnd" type="date"></div><div class="full"><button class="btn primary" type="submit">＋ Add semester</button></div></form><div class="list" id="semesterList"></div></div></div></section>
  <section id="calendarPage" class="hidden"><div class="panel"><div class="panelhead calendar-head"><div><h2>Yearly attendance calendar</h2></div><div class="year-controls"><button class="btn" onclick="changeCalendarYear(-1)">‹</button><strong id="calendarYear"></strong><button class="btn" onclick="changeCalendarYear(1)">›</button></div></div><div id="yearCalendar" class="year-calendar"></div></div><div class="panel calendar-detail"><div class="panelhead"><h2 id="selectedDateTitle">Select a date</h2><button class="btn primary" id="addForDate" onclick="addClassForSelectedDate()">＋ Add attendance</button></div><div id="selectedDateRecords" class="list"></div></div></section>
  <section id="recordsPage" class="hidden"><div class="panel"><div class="panelhead"><h2>All classes</h2><div class="filters"><select id="fSubject" onchange="renderRecords()"><option value="">All subjects</option></select><select id="fStatus" onchange="renderRecords()"><option value="">All statuses</option><option value="present">Present</option><option value="absent">Absent</option><option value="noclass">No class conducted</option></select><input type="date" id="fDate" onchange="renderRecords()"><input class="search-field" type="search" id="fSearch" oninput="renderRecords()" placeholder="Search topic or notes…"></div></div><div class="list" id="allRecords"></div></div></section>
@@ -132,24 +455,96 @@ body{background:linear-gradient(135deg,#f5f7fc 0%,#eff2f9 100%);color:var(--ink)
  <section id="notesPage" class="hidden v20-page"><div class="v20-pagehead"><div><div class="v20-kicker">KNOWLEDGE LIBRARY</div><h2>Study notes</h2></div><span class="v20-tag">Study management</span></div><div class="panel"><form id="studyNoteForm" class="formgrid"><input type="hidden" id="noteId"><div class="field"><label for="noteTitle">Title *</label><input id="noteTitle" maxlength="100" required></div><div class="field"><label for="noteSubject">Subject</label><select id="noteSubject"></select></div><div class="field full"><label for="noteBody">Notes *</label><textarea id="noteBody" rows="8" required></textarea></div><div class="full actions"><button class="btn primary" id="noteSaveButton" type="submit">Save note</button><button class="btn hidden" id="noteCancelButton" type="button" onclick="resetV20NoteForm()">Cancel edit</button></div></form><p id="noteMessage" class="save-status"></p></div><div class="panel" style="margin-top:14px"><div class="panelhead"><h2>Saved notes</h2><input id="noteSearch" class="search-field" type="search" oninput="renderV20Notes()"></div><div id="studyNoteList" class="list"></div></div></section>
  <section id="examsPage" class="hidden v20-page"><div class="v20-pagehead"><div><div class="v20-kicker">ASSESS • PREPARE • IMPROVE</div><h2>Examination centre</h2></div><span class="v20-tag">Examination management</span></div><div class="panel"><form id="examForm" class="formgrid"><div class="field"><label for="examTitle">Title *</label><input id="examTitle" required maxlength="100"></div><div class="field"><label for="examSubject">Subject *</label><select id="examSubject" required></select></div><div class="field"><label for="examDate">Date *</label><input id="examDate" type="date" required></div><div class="field"><label for="examTime">Time</label><input id="examTime" type="time"></div><div class="field"><label for="examMax">Max marks</label><input id="examMax" type="number" min="1" value="100"></div><div class="field"><label for="examVenue">Venue</label><input id="examVenue" maxlength="100"></div><div class="full"><button class="btn primary" type="submit">＋ Add exam</button></div></form></div><div class="panel" style="margin-top:14px"><h2>Upcoming &amp; past exams</h2><div id="examList" class="list"></div></div><div class="panel" style="margin-top:14px"><h2>Recorded marks</h2><div id="examMarksSummary"></div></div></section>
  <section id="assistantPage" class="hidden v20-page"><div class="v20-pagehead"><div><div class="v20-kicker">YOUR ACADEMIC CO-PILOT</div><h2>AI study assistant</h2></div><span class="v20-tag">Smart study support</span></div><div class="v20-assistant-hero"><div class="v20-spark">✦</div><div><h2>Let's make your next study session count.</h2></div></div><div class="panel" style="margin-top:14px"><div class="panelhead"><h2>Your study insights</h2><button class="btn primary" onclick="generateV20Advice()">Refresh suggestions</button></div><div id="aiAdvice" class="v20-advice"></div></div><div class="panel" style="margin-top:14px"><h2>Ask your study assistant</h2><form id="assistantForm" class="v20-ask"><input id="assistantQuestion" maxlength="300" required><button class="btn primary">Ask</button></form><div id="assistantAnswer" class="v20-answer"></div></div></section>
- <section id="profilePage" class="hidden v20-page"><div class="v20-pagehead"><div><div class="v20-kicker">YOUR ACADEMIC IDENTITY</div><h2>Student profile</h2></div><span class="v20-tag">Personal workspace</span></div><div class="panel"><form id="studentProfileForm" class="formgrid"><div class="field"><label for="profileName">Name</label><input id="profileName" maxlength="80"></div><div class="field"><label for="profileInstitution">Institution</label><input id="profileInstitution" maxlength="100"></div><div class="field"><label for="profileCourse">Course</label><input id="profileCourse" maxlength="80"></div><div class="field"><label for="profileAcademicYear">Academic year</label><input id="profileAcademicYear" maxlength="30"></div><div class="field"><label for="profileGoal">Goal</label><input id="profileGoal" maxlength="120"></div><div class="field"><label for="profileTarget">Target (%)</label><input id="profileTarget" type="number" min="1" max="100" value="75"></div><div class="full"><button class="btn primary">Save student profile</button><span id="profileMessage" class="save-status"></span></div></form></div></section>
+ <section id="profilePage" class="hidden v20-page">
+  <div class="v20-pagehead"><div><div class="v20-kicker">YOUR ACADEMIC IDENTITY</div><h2>Student profile</h2><p class="hint">View your account details and update your personal study preferences.</p></div><span class="v20-tag">Personal workspace</span></div>
+  <div class="panel" style="margin-bottom:14px">
+   <div class="panelhead"><h2>Account details</h2><span class="ct-role-pill student">Student Account</span></div>
+   <div class="ct-profile-summary" id="ctProfileAccountDetails">
+    <div class="ct-profile-kv"><small>Display Name</small><strong id="acctDetailName">—</strong></div>
+    <div class="ct-profile-kv"><small>Student Code</small><strong id="acctDetailCode">—</strong></div>
+    <div class="ct-profile-kv"><small>Account Status</small><strong id="acctDetailStatus">Active</strong></div>
+    <div class="ct-profile-kv"><small>Joined On</small><strong id="acctDetailJoined">—</strong></div>
+   </div>
+   <p class="hint">Use your Student Code to sign in at <a href="./student.html">Student Login Page</a>.</p>
+  </div>
+  <div class="panel"><div class="panelhead"><h2>Academic details</h2></div><form id="studentProfileForm" class="formgrid"><div class="field"><label for="profileName">Name</label><input id="profileName" maxlength="80"></div><div class="field"><label for="profileInstitution">Institution</label><input id="profileInstitution" maxlength="100"></div><div class="field"><label for="profileCourse">Course</label><input id="profileCourse" maxlength="80"></div><div class="field"><label for="profileAcademicYear">Academic year</label><input id="profileAcademicYear" maxlength="30"></div><div class="field"><label for="profileGoal">Goal</label><input id="profileGoal" maxlength="120"></div><div class="field"><label for="profileTarget">Target (%)</label><input id="profileTarget" type="number" min="1" max="100" value="75"></div><div class="full"><button class="btn primary">Save student profile</button><span id="profileMessage" class="save-status"></span></div></form></div>
+  <div class="panel ct-danger-zone ct-student-only" style="margin-top:14px">
+   <div class="panelhead"><h2>Account management</h2></div>
+   <p class="hint" style="margin-top:0">Deleting your account permanently removes your profile and all synced cloud records. Export a backup first if you want to keep a copy.</p>
+   <div class="actions" style="margin-top:10px">
+    <button class="btn" type="button" onclick="exportData()">Export backup</button>
+    <button id="ctDeleteAccount" class="btn danger" type="button">Delete my account</button>
+   </div>
+  </div>
+ </section>
 
  <section id="adminPage" class="hidden v20-page">
-  <div class="v20-pagehead"><div><div class="v20-kicker">ADMINISTRATOR CONTROLS</div><h2>Student management</h2><p class="hint">Create student accounts, reset passwords, and manage active access securely.</p></div><span class="v20-tag">Admin only</span></div>
-  <div class="panel">
-   <div class="panelhead"><h2>Create student account</h2><span class="hint">Uses admin-create-student Edge Function</span></div>
+  <div class="v20-pagehead"><div><div class="v20-kicker">ADMINISTRATOR CONSOLE</div><h2>Student management &amp; details</h2><p class="hint">Create student accounts, share login credentials, view attendance details, and manage access.</p></div><span class="v20-tag">Admin only</span></div>
+  <div class="admin-kpis">
+   <div class="admin-kpi teal"><small>Total Students</small><strong id="adminKpiTotal">0</strong><span>Registered accounts</span></div>
+   <div class="admin-kpi green"><small>Active</small><strong id="adminKpiActive">0</strong><span>Can sign in now</span></div>
+   <div class="admin-kpi red"><small>Disabled</small><strong id="adminKpiDisabled">0</strong><span>Blocked from sign-in</span></div>
+   <div class="admin-kpi"><small>Attendance Tracked</small><strong id="adminKpiTracked">—</strong><span id="adminKpiTrackedHint">Loading details…</span></div>
+  </div>
+
+  <div class="panel" id="adminCreatePanel">
+   <div class="panelhead"><div><h2>Create new student account</h2><p class="hint" style="margin:2px 0 0">Students will sign in at the separate <b>Student Login</b> page using their Student Code &amp; password.</p></div><a class="btn sm" href="./student.html" target="_blank" rel="noopener">Open Student Login ↗</a></div>
    <form id="adminCreateStudentForm" class="formgrid">
     <div class="field"><label for="adminStudentName">Student name *</label><input id="adminStudentName" maxlength="80" required placeholder="e.g. Aarav Kulkarni"></div>
-    <div class="field"><label for="adminStudentCode">Unique student code *</label><input id="adminStudentCode" maxlength="24" required placeholder="e.g. BCA-2026-01"></div>
-    <div class="field full"><label for="adminStudentPassword">Initial password (min 8 chars) *</label><input id="adminStudentPassword" type="password" minlength="8" maxlength="128" required placeholder="Set initial password"></div>
-    <div class="full"><button class="btn primary" id="adminCreateStudentSubmit" type="submit">＋ Create student account</button></div>
+    <div class="field"><label for="adminStudentCode">Unique student code *</label><input id="adminStudentCode" maxlength="24" autocapitalize="characters" required placeholder="e.g. BCA-2026-01"></div>
+    <div class="field full">
+     <label for="adminStudentPassword">Initial password (min 8 chars) *</label>
+     <div class="admin-inline-pass">
+      <div class="ct-pass-wrap">
+       <input id="adminStudentPassword" type="password" minlength="8" maxlength="128" required placeholder="Set initial password">
+       <button type="button" class="ct-pass-toggle" data-toggle-pass="adminStudentPassword" aria-label="Show password">Show</button>
+      </div>
+      <button class="btn" type="button" id="adminGenPassBtn">Generate password</button>
+     </div>
+    </div>
+    <div class="full actions"><button class="btn admin-primary" id="adminCreateStudentSubmit" type="submit">＋ Create student account</button></div>
    </form>
    <p id="adminCreateStatus" class="save-status" aria-live="polite"></p>
+   <div id="adminCreatedBox" class="admin-created-box hidden">
+    <b>✓ Student account ready — share these login details:</b>
+    <div class="admin-created-creds" id="adminCreatedCreds"></div>
+    <div class="actions"><button class="btn sm admin-primary" type="button" id="adminCopyCredsBtn">Copy login details</button><button class="btn sm" type="button" onclick="document.getElementById('adminCreatedBox').classList.add('hidden')">Dismiss</button></div>
+   </div>
   </div>
+
   <div class="panel" style="margin-top:14px">
-   <div class="panelhead"><h2>Students directory</h2><div class="filters"><input id="adminStudentSearch" class="search-field" type="search" placeholder="Search by name or code…" oninput="renderAdminStudents()"><button class="btn" type="button" onclick="loadAdminStudents()">Refresh</button></div></div>
+   <div class="panelhead">
+    <div><h2>Students directory</h2><p class="hint" style="margin:2px 0 0">Click <b>View details</b> on any student to see their account info and attendance breakdown.</p></div>
+    <div class="filters">
+     <input id="adminStudentSearch" class="search-field" type="search" placeholder="Search name or code…" oninput="renderAdminStudents()">
+     <select id="adminStatusFilter" onchange="renderAdminStudents()" aria-label="Filter by status">
+      <option value="all">All statuses</option>
+      <option value="active">Active only</option>
+      <option value="disabled">Disabled only</option>
+     </select>
+     <button class="btn sm" type="button" onclick="exportAdminStudentsCSV()">Export CSV</button>
+     <button class="btn sm" type="button" onclick="loadAdminStudents()">↻ Refresh</button>
+    </div>
+   </div>
    <p id="adminListStatus" class="save-status" aria-live="polite"></p>
-   <div id="adminStudentList" class="list"></div>
+   <div id="adminRlsNote" class="admin-rls-note hidden">
+    <details>
+     <summary>Want to see every student's attendance % directly inside Admin? (One-time Supabase SQL setup)</summary>
+     <p style="margin:6px 0 0">Your admin account can currently view student profiles, but your database's Row Level Security policy does not yet allow admins to read <code>student_workspaces</code>. Run the SQL in <code>supabase-admin-view-details.sql</code> inside your Supabase SQL Editor, then click Refresh:</p>
+     <pre>create policy "Admins read all workspaces"
+  on public.student_workspaces
+  for select to authenticated
+  using (
+    exists (
+      select 1 from public.profiles p
+      where p.id = (select auth.uid())
+        and p.role = 'admin'
+        and p.is_active is distinct from false
+    )
+  );</pre>
+    </details>
+   </div>
+   <div id="adminStudentList"></div>
   </div>
  </section>
 
@@ -168,6 +563,47 @@ body{background:linear-gradient(135deg,#f5f7fc 0%,#eff2f9 100%);color:var(--ink)
   <div class="data-warning">Permanent action.</div>
   <label style="display:flex;gap:9px;align-items:center;font-size:13px"><input id="backupBeforeClear" type="checkbox" checked> Download a backup before deleting</label>
   <div class="data-dialog-actions"><button class="btn" type="button" onclick="closeDataManager()">Cancel</button><button class="btn danger-solid" type="button" onclick="confirmDataClear()">Continue</button></div>
+ </div>
+</dialog>
+
+<dialog id="adminStudentDetailDialog" class="admin-detail-dialog" aria-labelledby="adminDetailTitle">
+ <div class="admin-detail-inner">
+  <div class="admin-detail-head">
+   <div>
+    <h2 id="adminDetailTitle">Student details</h2>
+    <p id="adminDetailSubtitle">—</p>
+   </div>
+   <button class="btn sm" type="button" onclick="document.getElementById('adminStudentDetailDialog').close()">✕ Close</button>
+  </div>
+  <div id="adminDetailBody" style="display:grid;gap:14px"></div>
+ </div>
+</dialog>
+
+<dialog id="adminResetPassDialog" class="data-dialog" aria-labelledby="adminResetPassTitle">
+ <div class="data-dialog-inner">
+  <div>
+   <h2 id="adminResetPassTitle">Reset student password</h2>
+   <p id="adminResetPassSub">Set a new password for this student account.</p>
+  </div>
+  <form id="adminResetPassForm" style="display:grid;gap:12px">
+   <input type="hidden" id="adminResetUserId">
+   <input type="hidden" id="adminResetUserCode">
+   <div class="field">
+    <label for="adminResetNewPass">New password (min 8 chars) *</label>
+    <div class="ct-pass-wrap">
+     <input id="adminResetNewPass" type="password" minlength="8" maxlength="128" required placeholder="Enter new password">
+     <button type="button" class="ct-pass-toggle" data-toggle-pass="adminResetNewPass" aria-label="Show password">Show</button>
+    </div>
+   </div>
+   <div class="actions">
+    <button class="btn sm" type="button" id="adminResetGenBtn">Generate password</button>
+   </div>
+   <p id="adminResetPassStatus" class="save-status" aria-live="polite" style="margin:0"></p>
+   <div class="data-dialog-actions">
+    <button class="btn" type="button" onclick="document.getElementById('adminResetPassDialog').close()">Cancel</button>
+    <button class="btn admin-primary" id="adminResetPassSubmit" type="submit">Update password</button>
+   </div>
+  </form>
  </div>
 </dialog>
 
@@ -311,37 +747,167 @@ if(el('reportMonth'))el('reportMonth').value=localDate().slice(0,7);
  const $=id=>document.getElementById(id);
  const cfg=window.CLASSTRACK_SUPABASE||{};
  const configured=!!(cfg.url&&cfg.anonKey&&!String(cfg.url).includes('YOUR_PROJECT')&&!String(cfg.anonKey).includes('YOUR_SUPABASE'));
- let client=null,cloudRevision=0,authMode='login',activeUser=null,authBusy=false,adminStudents=[];
- const authShell=$('ctAuthShell');
- const setStatus=(m,t='')=>{const n=$('ctAuthStatus');if(n){n.textContent=m;n.className='ct-auth-status '+t;}};
- const setCloud=(m)=>{if($('ctCloudState'))$('ctCloudState').textContent=m;};
- const setMode=(mode)=>{
-  authMode=mode;
-  const reset=mode==='reset';
-  $('ctAuthTitle').textContent=reset?'Set a new password':'Welcome back';
-  $('ctAuthSubtitle').textContent=reset?'Choose a new password for your administrator account.':'Sign in to access your private academic workspace.';
-  $('ctAuthSubmit').textContent=reset?'Update password':'Sign in';
-  $('ctLoginRole').disabled=reset;
-  $('ctAuthEmail').disabled=reset;
-  $('ctForgot').classList.toggle('ct-auth-hidden',reset||$('ctLoginRole').value!=='admin');
-  $('ctAuthPassword').autocomplete=reset?'new-password':'current-password';
-  setStatus('');
+ const STUDENT_DOMAIN='@students.classtrack.invalid';
+
+ let client=null,cloudRevision=0,activeUser=null,activeProfile=null,authBusy=false;
+ let adminStudents=[],adminWorkspaces=new Map(),adminCanReadWorkspaces=null,lastCreatedCreds=null;
+
+ const studentLoginUrl=()=>{
+  try{
+   const base=location.href.split('#')[0].split('?')[0];
+   const dir=base.endsWith('.html')?base.slice(0,base.lastIndexOf('/')+1):(base.endsWith('/')?base:base+'/');
+   return dir+'student.html';
+  }catch(_){return './student.html';}
  };
- const showAuth=()=>{window.__ctIsAdmin=false;document.body.classList.remove('ct-authenticated');authShell.classList.remove('ct-auth-hidden');};
+
+ const fmtDate=iso=>{
+  if(!iso)return '—';
+  const d=new Date(iso);
+  if(Number.isNaN(d.getTime()))return '—';
+  return d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+ };
+ const fmtDateTime=iso=>{
+  if(!iso)return '—';
+  const d=new Date(iso);
+  if(Number.isNaN(d.getTime()))return '—';
+  return d.toLocaleString(undefined,{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+ };
+ const copyText=async(text,label='Copied')=>{
+  try{
+   if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(text);
+   else{const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}
+   return true;
+  }catch(_){return false;}
+ };
+ const generateTempPassword=()=>{
+  const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+  let out='Ct-';
+  const arr=new Uint32Array(9);
+  if(window.crypto?.getRandomValues)window.crypto.getRandomValues(arr);
+  else for(let i=0;i<arr.length;i++)arr[i]=Math.floor(Math.random()*1e9);
+  for(let i=0;i<arr.length;i++)out+=chars[arr[i]%chars.length];
+  return out;
+ };
+
+ const setElStatus=(id,msg,type='')=>{const n=$(id);if(!n)return;n.textContent=msg||'';n.className='ct-auth-status'+(type?' '+type:'');};
+ const setCloud=(m,isErr=false)=>{const n=$('ctCloudState');if(!n)return;n.textContent=(isErr?'● ':'● ')+m;n.className='ct-cloud-indicator'+(isErr?' err':'');};
+
+ const showPortalView=(view)=>{
+  const views={chooser:'ctPortalChooser',student:'ctStudentLoginView',admin:'ctAdminLoginView',reset:'ctResetView'};
+  Object.entries(views).forEach(([k,id])=>$(id)?.classList.toggle('ct-auth-hidden',k!==view));
+  setElStatus('ctStudentStatus','');
+  setElStatus('ctAdminStatus','');
+  setElStatus('ctResetStatus','');
+  if(view==='student'){
+   if(location.hash!=='#student'&&!location.hash.includes('type=recovery'))history.replaceState(null,'','#student');
+   setTimeout(()=>$('ctStudentCode')?.focus(),40);
+  }else if(view==='admin'){
+   if(location.hash!=='#admin'&&!location.hash.includes('type=recovery'))history.replaceState(null,'','#admin');
+   setTimeout(()=>$('ctAdminEmail')?.focus(),40);
+  }else if(view==='chooser'){
+   if(location.hash==='#student'||location.hash==='#admin')history.replaceState(null,'',location.pathname+location.search);
+  }
+ };
+
+ const getRequestedPortal=()=>{
+  const q=new URLSearchParams(location.search).get('portal')||'';
+  const h=(location.hash||'').replace(/^#/,'').toLowerCase();
+  if(q==='student'||h==='student')return 'student';
+  if(q==='admin'||h==='admin')return 'admin';
+  return 'chooser';
+ };
+
+ const showAuth=(preferredView)=>{
+  window.__ctIsAdmin=false;
+  document.body.classList.remove('ct-authenticated','ct-role-admin');
+  $('ctAuthShell').classList.remove('ct-auth-hidden');
+  showPortalView(preferredView||getRequestedPortal());
+ };
+
  const showApp=(isAdmin)=>{
   window.__ctIsAdmin=!!isAdmin;
+  document.body.classList.toggle('ct-role-admin',!!isAdmin);
+  $('ctAccountBar')?.classList.toggle('is-admin',!!isAdmin);
   $('tabAdmin').classList.toggle('hidden',!isAdmin);
-  $('ctDeleteAccount').classList.toggle('hidden',!!isAdmin);
-  authShell.classList.add('ct-auth-hidden');
+  const rolePill=$('ctRolePill');
+  if(rolePill){
+   rolePill.textContent=isAdmin?'Administrator':'Student';
+   rolePill.className='ct-role-pill '+(isAdmin?'admin':'student');
+  }
+  const subtitle=$('ctHeaderSubtitle');
+  if(subtitle)subtitle.textContent=isAdmin?'Administrator Console — Student Management':'Your complete academic workspace';
+  const logo=$('ctBrandLogo');
+  if(logo)logo.textContent=isAdmin?'🛡':'✓';
+  const wsLabel=$('ctWorkspaceLabel');
+  if(wsLabel)wsLabel.textContent=isAdmin?'ADMINISTRATION':'ACADEMIC WORKSPACE';
+  $('ctAuthShell').classList.add('ct-auth-hidden');
   document.body.classList.add('ct-authenticated');
  };
+
+ const studentDisplayInfo=()=>{
+  const email=activeUser?.email||'';
+  const fallbackCode=email.endsWith(STUDENT_DOMAIN)?email.slice(0,-STUDENT_DOMAIN.length).toUpperCase():'';
+  const code=activeProfile?.student_code||fallbackCode||'—';
+  const name=activeProfile?.display_name||appData?.studentProfile?.name||fallbackCode||'Student';
+  return {name,code,email,joined:activeProfile?.created_at||activeUser?.created_at||'',active:activeProfile?.is_active!==false};
+ };
+
+ const updateAccountDetailsUI=(isAdmin)=>{
+  const acctEl=$('ctAccountEmail');
+  if(isAdmin){
+   const label=activeProfile?.display_name?`${activeProfile.display_name} (${activeUser?.email||'Admin'})`:(activeUser?.email||'Administrator');
+   if(acctEl)acctEl.textContent=label;
+  }else{
+   const info=studentDisplayInfo();
+   if(acctEl)acctEl.textContent=info.code&&info.code!=='—'?`${info.name} · ${info.code}`:info.name;
+   if($('acctDetailName'))$('acctDetailName').textContent=info.name;
+   if($('acctDetailCode'))$('acctDetailCode').textContent=info.code;
+   if($('acctDetailStatus'))$('acctDetailStatus').textContent=info.active?'Active':'Disabled';
+   if($('acctDetailJoined'))$('acctDetailJoined').textContent=fmtDate(info.joined);
+  }
+ };
+
+ window.updateStudentWelcomeBanner=function(){
+  if(window.__ctIsAdmin||!activeUser)return;
+  const info=studentDisplayInfo();
+  const titleEl=$('ctWelcomeTitle'),hintEl=$('ctWelcomeHint'),metaEl=$('ctWelcomeMeta');
+  if(!titleEl||!hintEl||!metaEl)return;
+  titleEl.textContent=`Welcome, ${info.name}`;
+  const st=counts(appData.classes||[]);
+  const target=Number(appData.studentProfile?.target||appData.settings?.target||75);
+  let msg='Start by adding your subjects and marking today’s class.';
+  if(st.held>0){
+   if(st.rate>=target){
+    const canMiss=Math.floor((st.p*100/target)-st.held);
+    msg=canMiss>0?`On track at ${st.rate}% (target ${target}%). You can miss up to ${canMiss} class${canMiss===1?'':'es'} and stay above ${target}%.`:`On track at ${st.rate}%. Attend the next class to keep above your ${target}% target.`;
+   }else{
+    const need=Math.ceil(((target*st.held)-(100*st.p))/(100-target));
+    msg=`Currently at ${st.rate}% (below ${target}% target). Attend the next ${Math.max(1,need)} class${need===1?'':'es'} in a row to reach ${target}%.`;
+   }
+  }
+  hintEl.textContent=msg;
+  metaEl.innerHTML=[
+   info.code&&info.code!=='—'?`<span class="ct-info-pill">Code: ${safe(info.code)}</span>`:'',
+   `<span class="ct-info-pill">Target: ${safe(target)}%</span>`,
+   `<span class="ct-info-pill">Subjects: ${(appData.subjects||[]).length}/10</span>`
+  ].join('');
+ };
+
+ // Wrap render() so the Student Welcome Banner stays in sync on every attendance/subject change.
+ if(typeof window.render==='function'&&!window.__ctRenderWrapped){
+  const origRender=window.render;
+  window.render=function(){origRender();try{window.updateStudentWelcomeBanner();}catch(_){}};
+  window.__ctRenderWrapped=true;
+ }
+
  const hasLocalContent=d=>!!(d&&((d.subjects||[]).length||(d.classes||[]).length||(d.schedules||[]).length));
  async function readLocal(){try{if(!db)await openDB();const d=await new Promise((res,rej)=>{const tx=db.transaction(DB_STORE,'readonly'),r=tx.objectStore(DB_STORE).get('appData');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});if(validData(d))return JSON.parse(JSON.stringify(d));}catch(_){}try{const d=JSON.parse(localStorage.getItem(STORE)||'null');if(validData(d))return d;}catch(_){}return {subjects:[],classes:[],schedules:[]};}
  async function cloudRead(){const {data,error}=await client.from('student_workspaces').select('data,revision').eq('user_id',activeUser.id).maybeSingle();if(error)throw error;return data||null;}
  async function cloudWrite(data,expected){const {data:result,error}=await client.rpc('save_my_workspace',{p_data:data,p_expected_revision:expected});if(error)throw error;const rev=Number(result);if(!Number.isFinite(rev)||rev<1)throw new Error('Invalid revision');cloudRevision=rev;}
+
  async function callEdgeFunction(fnName,payload){
   const {data:{session}}=await client.auth.getSession();
-  if(!session)throw new Error('Session expired.');
+  if(!session)throw new Error('Session expired. Please sign in again.');
   const res=await fetch(`${cfg.url.replace(/\/$/,'')}/functions/v1/${fnName}`,{
    method:'POST',
    headers:{'Authorization':'Bearer '+session.access_token,'apikey':cfg.anonKey,'Content-Type':'application/json'},
@@ -351,43 +917,315 @@ if(el('reportMonth'))el('reportMonth').value=localDate().slice(0,7);
   if(!res.ok)throw new Error(body.error||`Request failed (${res.status})`);
   return body;
  }
+
+ const computeWorkspaceStats=(ws)=>{
+  if(!ws||!ws.data||typeof ws.data!=='object')return null;
+  const classes=Array.isArray(ws.data.classes)?ws.data.classes:[];
+  const subjects=Array.isArray(ws.data.subjects)?ws.data.subjects:[];
+  const heldList=classes.filter(c=>c&&c.status!=='noclass');
+  const present=heldList.filter(c=>c.status==='present').length;
+  const held=heldList.length;
+  const absent=held-present;
+  const rate=held?Math.round((present/held)*100):null;
+  return {subjects,classes,held,present,absent,rate,updatedAt:ws.updated_at||null,profile:ws.data.studentProfile||{}};
+ };
+
+ window.focusAdminCreate=function(){
+  if(!window.__ctIsAdmin)return;
+  showPage('adminPage');
+  const panel=$('adminCreatePanel');
+  if(panel)panel.scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(()=>$('adminStudentName')?.focus(),250);
+ };
+
+ const updateAdminKpis=()=>{
+  const total=adminStudents.length;
+  const active=adminStudents.filter(s=>s.is_active!==false).length;
+  const disabled=total-active;
+  if($('adminKpiTotal'))$('adminKpiTotal').textContent=total;
+  if($('adminKpiActive'))$('adminKpiActive').textContent=active;
+  if($('adminKpiDisabled'))$('adminKpiDisabled').textContent=disabled;
+  const trackedEl=$('adminKpiTracked'),hintEl=$('adminKpiTrackedHint');
+  if(!trackedEl||!hintEl)return;
+  if(adminCanReadWorkspaces===false){
+   trackedEl.textContent='SQL';
+   hintEl.textContent='Enable optional policy below';
+  }else if(adminCanReadWorkspaces===true){
+   let withData=0;
+   adminStudents.forEach(s=>{const st=computeWorkspaceStats(adminWorkspaces.get(s.id));if(st&&st.held>0)withData++;});
+   trackedEl.textContent=`${withData}/${total}`;
+   hintEl.textContent='Students with records';
+  }else{
+   trackedEl.textContent='—';
+   hintEl.textContent='Loading details…';
+  }
+ };
+
  window.loadAdminStudents=async function(){
   if(!window.__ctIsAdmin)return;
   const status=$('adminListStatus');
-  status.textContent='Loading students…';
+  if(status){status.textContent='Loading students and details…';status.className='save-status';}
   try{
    const {data,error}=await client.from('profiles').select('id,display_name,student_code,role,is_active,created_at').eq('role','student').order('created_at',{ascending:false});
    if(error)throw error;
    adminStudents=Array.isArray(data)?data:[];
+
+   // Attempt to load student attendance workspaces if admin SELECT RLS policy is enabled.
+   adminWorkspaces=new Map();
+   try{
+    const studentIds=adminStudents.map(s=>s.id).filter(Boolean);
+    if(studentIds.length){
+     const {data:wsRows,error:wsErr}=await client.from('student_workspaces').select('user_id,data,updated_at').in('user_id',studentIds);
+     if(wsErr){adminCanReadWorkspaces=false;}
+     else{
+      const rows=Array.isArray(wsRows)?wsRows:[];
+      rows.forEach(r=>adminWorkspaces.set(r.user_id,r));
+      // If students exist but Supabase RLS hides all other rows (and admin has no row here), hint safely.
+      adminCanReadWorkspaces=true;
+     }
+    }else{
+     adminCanReadWorkspaces=true;
+    }
+   }catch(_){adminCanReadWorkspaces=false;}
+
+   $('adminRlsNote')?.classList.toggle('hidden',adminCanReadWorkspaces!==false&&!(adminStudents.length>0&&adminWorkspaces.size===0));
+   updateAdminKpis();
    renderAdminStudents();
-   status.textContent=`${adminStudents.length} student account(s) loaded.`;
-   status.className='save-status ok';
-  }catch(err){status.textContent='Could not load students: '+err.message;status.className='save-status error';}
+   if(status){
+    status.textContent=`✓ Loaded ${adminStudents.length} student account${adminStudents.length===1?'':'s'}.`;
+    status.className='save-status ok';
+   }
+  }catch(err){
+   if(status){status.textContent='Could not load students: '+err.message;status.className='save-status error';}
+  }
  };
+
  window.renderAdminStudents=function(){
   if(!window.__ctIsAdmin)return;
   const q=($('adminStudentSearch')?.value||'').trim().toLowerCase();
-  const list=adminStudents.filter(s=>!q||String(s.display_name||'').toLowerCase().includes(q)||String(s.student_code||'').toLowerCase().includes(q));
-  $('adminStudentList').innerHTML=list.map(s=>{
+  const filter=$('adminStatusFilter')?.value||'all';
+  const list=adminStudents.filter(s=>{
    const active=s.is_active!==false;
-   return `<div class="admin-student-row"><div><b>${safe(s.display_name||'Student')}</b><small>Code: <b>${safe(s.student_code||'—')}</b> · <span class="pill ${active?'admin-badge-active':'admin-badge-disabled'}">${active?'Active':'Disabled'}</span></small></div><div class="actions"><button class="btn" type="button" onclick="adminResetStudentPassword('${safe(s.id)}','${safe(s.student_code||'')}')">Reset password</button><button class="btn ${active?'danger':'primary'}" type="button" onclick="adminToggleStudentActive('${safe(s.id)}',${!active})">${active?'Disable':'Enable'}</button></div></div>`;
-  }).join('')||'<div class="empty">No matching students.</div>';
+   if(filter==='active'&&!active)return false;
+   if(filter==='disabled'&&active)return false;
+   if(!q)return true;
+   return String(s.display_name||'').toLowerCase().includes(q)||String(s.student_code||'').toLowerCase().includes(q);
+  });
+  const container=$('adminStudentList');
+  if(!container)return;
+  if(!list.length){
+   container.innerHTML=`<div class="empty" style="margin-top:10px"><b>${adminStudents.length?'No matching students':'No student accounts yet'}</b>${adminStudents.length?'Try clearing your search or status filter.':'Create your first student account in the form above.'}</div>`;
+   return;
+  }
+  const rows=list.map(s=>{
+   const active=s.is_active!==false;
+   const wsStats=computeWorkspaceStats(adminWorkspaces.get(s.id));
+   let attCell='<span class="hint">No records yet</span>';
+   if(adminCanReadWorkspaces===false){
+    attCell='<span class="hint">Profile only</span>';
+   }else if(wsStats&&wsStats.held>0){
+    const cls=wsStats.rate>=75?'good':'low';
+    attCell=`<div><b style="color:${wsStats.rate>=75?'var(--green)':'var(--red)'}">${wsStats.rate}%</b> <small style="color:var(--muted)">(${wsStats.present}/${wsStats.held})</small><div class="admin-mini-bar"><i class="${cls}" style="width:${wsStats.rate}%"></i></div></div>`;
+   }else if(wsStats){
+    attCell=`<span class="hint">${wsStats.subjects.length} subject${wsStats.subjects.length===1?'':'s'} · 0 classes</span>`;
+   }
+   return `<tr>
+    <td><span class="admin-student-name">${safe(s.display_name||'Student')}</span><span class="admin-student-sub">Joined ${safe(fmtDate(s.created_at))}</span></td>
+    <td><span class="admin-code-chip">${safe(s.student_code||'—')}</span> <button class="btn sm" type="button" data-admin-action="copy-code" data-id="${safe(s.id)}" title="Copy student code">Copy</button></td>
+    <td>${attCell}</td>
+    <td><span class="pill ${active?'admin-badge-active':'admin-badge-disabled'}">${active?'Active':'Disabled'}</span></td>
+    <td><div class="actions">
+     <button class="btn sm admin-primary" type="button" data-admin-action="view" data-id="${safe(s.id)}">View details</button>
+     <button class="btn sm" type="button" data-admin-action="reset" data-id="${safe(s.id)}">Reset pass</button>
+     <button class="btn sm ${active?'danger':''}" type="button" data-admin-action="toggle" data-id="${safe(s.id)}">${active?'Disable':'Enable'}</button>
+    </div></td>
+   </tr>`;
+  }).join('');
+  container.innerHTML=`<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Student</th><th>Student Code</th><th>Attendance</th><th>Status</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div>`;
  };
- window.adminResetStudentPassword=async function(userId,code){
+
+ window.openAdminStudentDetail=function(userId){
   if(!window.__ctIsAdmin)return;
-  const nextPass=prompt(`Enter a new password (min 8 characters) for ${code}:`);
-  if(nextPass===null)return;
-  if(nextPass.length<8){alert('Password must be at least 8 characters.');return;}
-  try{await callEdgeFunction('admin-manage-student',{action:'reset_password',user_id:userId,password:nextPass});$('adminListStatus').textContent=`✓ Password updated for ${code}.`;$('adminListStatus').className='save-status ok';}
-  catch(err){$('adminListStatus').textContent='Reset failed: '+err.message;$('adminListStatus').className='save-status error';}
+  const s=adminStudents.find(x=>x.id===userId);
+  if(!s)return;
+  const active=s.is_active!==false;
+  const wsStats=computeWorkspaceStats(adminWorkspaces.get(s.id));
+  $('adminDetailTitle').textContent=s.display_name||'Student';
+  $('adminDetailSubtitle').textContent=`Code: ${s.student_code||'—'} · ${active?'Active Account':'Disabled Account'}`;
+
+  let html=`<div class="ct-profile-summary">
+   <div class="ct-profile-kv"><small>Full Name</small><strong>${safe(s.display_name||'Student')}</strong></div>
+   <div class="ct-profile-kv"><small>Student Code</small><strong>${safe(s.student_code||'—')}</strong></div>
+   <div class="ct-profile-kv"><small>Status</small><strong><span class="pill ${active?'admin-badge-active':'admin-badge-disabled'}">${active?'Active':'Disabled'}</span></strong></div>
+   <div class="ct-profile-kv"><small>Created On</small><strong>${safe(fmtDateTime(s.created_at))}</strong></div>
+   <div class="ct-profile-kv"><small>Last Cloud Sync</small><strong>${safe(wsStats?.updatedAt?fmtDateTime(wsStats.updatedAt):'Not synced yet')}</strong></div>
+   <div class="ct-profile-kv"><small>Account ID</small><strong style="font-size:11.5px;font-family:monospace">${safe(s.id)}</strong></div>
+  </div>`;
+
+  if(wsStats){
+   const p=wsStats.profile||{};
+   if(p.institution||p.course||p.academicYear||p.goal){
+    html+=`<div class="panel" style="padding:13px"><h3 style="margin:0 0 8px;font-size:14px">Academic Info</h3><div class="ct-profile-summary" style="margin:0">
+     ${p.institution?`<div class="ct-profile-kv"><small>Institution</small><strong>${safe(p.institution)}</strong></div>`:''}
+     ${p.course?`<div class="ct-profile-kv"><small>Course</small><strong>${safe(p.course)}</strong></div>`:''}
+     ${p.academicYear?`<div class="ct-profile-kv"><small>Academic Year</small><strong>${safe(p.academicYear)}</strong></div>`:''}
+     ${p.target?`<div class="ct-profile-kv"><small>Target</small><strong>${safe(p.target)}%</strong></div>`:''}
+    </div></div>`;
+   }
+   html+=`<div class="admin-detail-kpis">
+    <div class="admin-detail-kpi"><small>Attendance</small><strong style="color:${wsStats.rate===null?'var(--muted)':wsStats.rate>=75?'var(--green)':'var(--red)'}">${wsStats.rate===null?'—':wsStats.rate+'%'}</strong></div>
+    <div class="admin-detail-kpi"><small>Conducted</small><strong>${wsStats.held}</strong></div>
+    <div class="admin-detail-kpi"><small>Present</small><strong style="color:var(--green)">${wsStats.present}</strong></div>
+    <div class="admin-detail-kpi"><small>Absent</small><strong style="color:var(--red)">${wsStats.absent}</strong></div>
+   </div>`;
+
+   const subjMap=new Map(wsStats.subjects.map(sub=>[sub.id,sub.name]));
+   if(wsStats.subjects.length){
+    const subRows=wsStats.subjects.map(sub=>{
+     const list=wsStats.classes.filter(c=>c.subjectId===sub.id&&c.status!=='noclass');
+     const pCount=list.filter(c=>c.status==='present').length;
+     const hCount=list.length;
+     const r=hCount?Math.round((pCount/hCount)*100):null;
+     return `<tr><td><b>${safe(sub.name)}</b></td><td>${hCount}</td><td>${pCount}</td><td>${hCount-pCount}</td><td><b style="color:${r===null?'var(--muted)':r>=75?'var(--green)':'var(--red)'}">${r===null?'—':r+'%'}</b></td></tr>`;
+    }).join('');
+    html+=`<div class="v15-table-wrap"><h3 style="margin:0 0 6px;font-size:14px">Subject-wise attendance</h3><table class="v15-table"><thead><tr><th>Subject</th><th>Conducted</th><th>Present</th><th>Absent</th><th>Rate</th></tr></thead><tbody>${subRows}</tbody></table></div>`;
+   }
+   if(wsStats.classes.length){
+    const recRows=[...wsStats.classes].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,15).map(c=>{
+     const lbl=c.status==='present'?'Present':c.status==='absent'?'Absent':'No class';
+     return `<tr><td>${safe(c.date||'—')}</td><td>${safe(subjMap.get(c.subjectId)||'Subject')}</td><td>${safe(c.topic||'Class')}</td><td><span class="pill ${safe(c.status)}">${lbl}</span></td></tr>`;
+    }).join('');
+    html+=`<div class="v15-table-wrap"><h3 style="margin:0 0 6px;font-size:14px">Recent attendance records</h3><table class="v15-table"><thead><tr><th>Date</th><th>Subject</th><th>Topic</th><th>Status</th></tr></thead><tbody>${recRows}</tbody></table></div>`;
+   }else{
+    html+=`<div class="empty">No attendance classes recorded by this student yet.</div>`;
+   }
+  }else{
+   html+=`<div class="admin-rls-note"><b>Attendance data not loaded yet.</b> ${adminCanReadWorkspaces===false?'Enable the optional admin read policy from <code>supabase-admin-view-details.sql</code> in Supabase SQL Editor and click Refresh to view attendance directly here.':'This student has not created any attendance records yet.'}</div>`;
+  }
+
+  html+=`<div class="actions" style="justify-content:flex-end;border-top:1px solid var(--line);padding-top:12px">
+   ${wsStats&&wsStats.classes.length?`<button class="btn sm" type="button" id="adminDetailExportBtn">Export attendance CSV</button>`:''}
+   <button class="btn sm" type="button" id="adminDetailCopyBtn">Copy login URL &amp; code</button>
+   <button class="btn sm" type="button" id="adminDetailResetBtn">Reset password</button>
+   <button class="btn sm ${active?'danger':'admin-primary'}" type="button" id="adminDetailToggleBtn">${active?'Disable account':'Enable account'}</button>
+  </div>`;
+
+  $('adminDetailBody').innerHTML=html;
+  $('adminDetailCopyBtn')?.addEventListener('click',async()=>{
+   const txt=`ClassTrack Student Login\nStudent: ${s.display_name||'Student'}\nStudent Code: ${s.student_code||''}\nLogin URL: ${studentLoginUrl()}`;
+   const ok=await copyText(txt);
+   $('adminDetailCopyBtn').textContent=ok?'✓ Copied':'Copy failed';
+  });
+  $('adminDetailResetBtn')?.addEventListener('click',()=>{$('adminStudentDetailDialog').close();openAdminResetPassword(s.id);});
+  $('adminDetailToggleBtn')?.addEventListener('click',async()=>{$('adminStudentDetailDialog').close();await adminToggleStudentActive(s.id,!active);});
+  $('adminDetailExportBtn')?.addEventListener('click',()=>{
+   if(!wsStats)return;
+   const subjMap=new Map(wsStats.subjects.map(sub=>[sub.id,sub.name]));
+   const csv=['Date,Subject,Status,Topic,Notes'].concat(wsStats.classes.map(c=>[c.date||'',subjMap.get(c.subjectId)||'Subject',c.status||'',c.topic||'',c.notes||''].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','))).join('\n');
+   const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=url;a.download=`classtrack-${(s.student_code||'student').toLowerCase()}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  $('adminStudentDetailDialog').showModal();
  };
+
+ window.openAdminResetPassword=function(userId){
+  if(!window.__ctIsAdmin)return;
+  const s=adminStudents.find(x=>x.id===userId);
+  if(!s)return;
+  $('adminResetUserId').value=s.id;
+  $('adminResetUserCode').value=s.student_code||'';
+  $('adminResetPassTitle').textContent=`Reset password — ${s.display_name||'Student'}`;
+  $('adminResetPassSub').textContent=`Student Code: ${s.student_code||'—'}. Enter a new password (min 8 characters).`;
+  $('adminResetNewPass').value='';
+  $('adminResetNewPass').type='password';
+  $('adminResetPassStatus').textContent='';
+  $('adminResetPassStatus').className='save-status';
+  $('adminResetPassDialog').showModal();
+ };
+
  window.adminToggleStudentActive=async function(userId,nextActive){
   if(!window.__ctIsAdmin)return;
-  if(!confirm(`Are you sure you want to ${nextActive?'enable':'disable'} this student?`))return;
-  try{await callEdgeFunction('admin-manage-student',{action:'set_active',user_id:userId,is_active:!!nextActive});$('adminListStatus').textContent=`✓ Student ${nextActive?'enabled':'disabled'}.`;$('adminListStatus').className='save-status ok';await loadAdminStudents();}
-  catch(err){$('adminListStatus').textContent='Update failed: '+err.message;$('adminListStatus').className='save-status error';}
+  const s=adminStudents.find(x=>x.id===userId);
+  const label=s?`${s.display_name} (${s.student_code})`:'this student';
+  if(!confirm(`Are you sure you want to ${nextActive?'enable':'disable'} ${label}?`))return;
+  try{
+   await callEdgeFunction('admin-manage-student',{action:'set_active',user_id:userId,is_active:!!nextActive});
+   $('adminListStatus').textContent=`✓ Student ${nextActive?'enabled':'disabled'}.`;
+   $('adminListStatus').className='save-status ok';
+   await loadAdminStudents();
+  }catch(err){
+   $('adminListStatus').textContent='Update failed: '+err.message;
+   $('adminListStatus').className='save-status error';
+  }
  };
- $('adminCreateStudentForm').addEventListener('submit',async e=>{
+
+ window.exportAdminStudentsCSV=function(){
+  if(!window.__ctIsAdmin||!adminStudents.length)return;
+  const header='Name,Student Code,Status,Joined,Conducted,Present,Absent,Attendance %';
+  const lines=adminStudents.map(s=>{
+   const ws=computeWorkspaceStats(adminWorkspaces.get(s.id));
+   return [s.display_name||'',s.student_code||'',s.is_active!==false?'Active':'Disabled',fmtDate(s.created_at),ws?ws.held:'',ws?ws.present:'',ws?ws.absent:'',ws&&ws.rate!==null?ws.rate+'%':''].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',');
+  });
+  const blob=new Blob([[header,...lines].join('\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=`classtrack-students-${localDate()}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ };
+
+ // Event delegation for student table actions (avoids inline string escaping issues).
+ $('adminStudentList')?.addEventListener('click',async e=>{
+  const btn=e.target.closest('button[data-admin-action]');
+  if(!btn)return;
+  const action=btn.dataset.adminAction,id=btn.dataset.id;
+  const s=adminStudents.find(x=>x.id===id);
+  if(!s)return;
+  if(action==='copy-code'){
+   const ok=await copyText(s.student_code||'');
+   const orig=btn.textContent;
+   btn.textContent=ok?'Copied':'Error';
+   setTimeout(()=>{btn.textContent=orig;},1300);
+  }else if(action==='view')openAdminStudentDetail(id);
+  else if(action==='reset')openAdminResetPassword(id);
+  else if(action==='toggle')await adminToggleStudentActive(id,s.is_active===false);
+ });
+
+ $('adminGenPassBtn')?.addEventListener('click',()=>{
+  const inp=$('adminStudentPassword');
+  inp.value=generateTempPassword();
+  inp.type='text';
+  const t=document.querySelector('[data-toggle-pass="adminStudentPassword"]');
+  if(t)t.textContent='Hide';
+ });
+ $('adminResetGenBtn')?.addEventListener('click',()=>{
+  const inp=$('adminResetNewPass');
+  inp.value=generateTempPassword();
+  inp.type='text';
+  const t=document.querySelector('[data-toggle-pass="adminResetNewPass"]');
+  if(t)t.textContent='Hide';
+ });
+ $('adminCopyCredsBtn')?.addEventListener('click',async()=>{
+  if(!lastCreatedCreds)return;
+  const txt=`ClassTrack Student Login\nName: ${lastCreatedCreds.name}\nStudent Code: ${lastCreatedCreds.code}\nPassword: ${lastCreatedCreds.password}\nLogin Page: ${studentLoginUrl()}`;
+  const ok=await copyText(txt);
+  $('adminCopyCredsBtn').textContent=ok?'✓ Copied login details':'Could not copy';
+  setTimeout(()=>{$('adminCopyCredsBtn').textContent='Copy login details';},2200);
+ });
+
+ $('adminResetPassForm')?.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!window.__ctIsAdmin)return;
+  const userId=$('adminResetUserId').value,code=$('adminResetUserCode').value,password=$('adminResetNewPass').value;
+  const status=$('adminResetPassStatus'),btn=$('adminResetPassSubmit');
+  btn.disabled=true;status.textContent='Updating password…';status.className='save-status';
+  try{
+   await callEdgeFunction('admin-manage-student',{action:'reset_password',user_id:userId,password});
+   status.textContent=`✓ Password updated for ${code}.`;status.className='save-status ok';
+   $('adminListStatus').textContent=`✓ Password reset for ${code}.`;$('adminListStatus').className='save-status ok';
+   setTimeout(()=>$('adminResetPassDialog').close(),900);
+  }catch(err){
+   status.textContent='Reset failed: '+err.message;status.className='save-status error';
+  }finally{btn.disabled=false;}
+ });
+
+ $('adminCreateStudentForm')?.addEventListener('submit',async e=>{
   e.preventDefault();
   if(!window.__ctIsAdmin)return;
   const status=$('adminCreateStatus'),btn=$('adminCreateStudentSubmit');
@@ -395,90 +1233,254 @@ if(el('reportMonth'))el('reportMonth').value=localDate().slice(0,7);
   btn.disabled=true;status.textContent='Creating student account…';status.className='save-status';
   try{
    const res=await callEdgeFunction('admin-create-student',{name,code,password});
-   status.textContent=`✓ Created ${res.student?.name||name} (${res.student?.code||code}).`;status.className='save-status ok';
-   $('adminCreateStudentForm').reset();await loadAdminStudents();
+   const finalName=res.student?.name||name,finalCode=res.student?.code||code;
+   lastCreatedCreds={name:finalName,code:finalCode,password};
+   $('adminCreatedCreds').innerHTML=`<span>Name: <b>${safe(finalName)}</b></span><span>Code: <b>${safe(finalCode)}</b></span><span>Password: <b>${safe(password)}</b></span><span>Page: <a href="./student.html" target="_blank" rel="noopener">student.html</a></span>`;
+   $('adminCreatedBox').classList.remove('hidden');
+   status.textContent=`✓ Created ${finalName} (${finalCode}).`;status.className='save-status ok';
+   $('adminCreateStudentForm').reset();
+   $('adminStudentPassword').type='password';
+   const t=document.querySelector('[data-toggle-pass="adminStudentPassword"]');if(t)t.textContent='Show';
+   await loadAdminStudents();
   }catch(err){status.textContent='Could not create student: '+err.message;status.className='save-status error';}
   finally{btn.disabled=false;}
  });
- async function enterWorkspace(user,role){
-  activeUser=user;authBusy=true;setStatus('Loading workspace…');setCloud('Connecting…');
+
+ async function enterWorkspace(user,role,profile){
+  activeUser=user;activeProfile=profile||null;authBusy=true;
+  const isAdmin=role==='admin';
+  const statusId=isAdmin?'ctAdminStatus':'ctStudentStatus';
+  setElStatus(statusId,'Loading your workspace…');
+  setCloud('Connecting…');
   try{
-   const local=await readLocal(),remote=await cloudRead();
-   if(remote){appData=remote.data;ensureV20Data();cloudRevision=Number(remote.revision)||1;}
-   else{cloudRevision=0;appData={subjects:[],classes:[],schedules:[]};ensureV20Data();if(hasLocalContent(local)&&confirm('Upload existing local records to this account?')){appData=local;ensureV20Data();await cloudWrite(appData,0);}}
-   render();$('ctAccountEmail').textContent=user.email||'User';setCloud('Cloud synchronized');
-   const isAdmin=role==='admin';showApp(isAdmin);
+   if(isAdmin){
+    cloudRevision=0;
+    appData={subjects:[],classes:[],schedules:[]};
+    ensureV20Data();
+   }else{
+    const local=await readLocal(),remote=await cloudRead();
+    if(remote){appData=remote.data;ensureV20Data();cloudRevision=Number(remote.revision)||1;}
+    else{
+     cloudRevision=0;appData={subjects:[],classes:[],schedules:[]};ensureV20Data();
+     if(hasLocalContent(local)&&confirm('Upload existing local records on this device to your student account?')){
+      appData=local;ensureV20Data();await cloudWrite(appData,0);
+     }
+    }
+   }
+   render();
+   updateAccountDetailsUI(isAdmin);
+   setCloud('Cloud synced');
+   showApp(isAdmin);
    if(isAdmin){showPage('adminPage');await loadAdminStudents();}
-   else{const startPage=appData.settings?.defaultPage||'homePage';showPage(startPage==='adminPage'?'homePage':startPage);}
-   setStatus('');
-  }catch(e){setStatus('Could not load workspace: '+e.message,'error');setCloud('Sync error');activeUser=null;showAuth();}
-  finally{authBusy=false;}
+   else{
+    const startPage=appData.settings?.defaultPage||'homePage';
+    showPage(startPage==='adminPage'?'homePage':startPage);
+    window.updateStudentWelcomeBanner();
+   }
+   setElStatus('ctStudentStatus','');setElStatus('ctAdminStatus','');
+  }catch(e){
+   setElStatus(statusId,'Could not load workspace: '+e.message,'error');
+   setCloud('Sync error',true);
+   activeUser=null;activeProfile=null;
+   showAuth(isAdmin?'admin':'student');
+  }finally{authBusy=false;}
  }
+
  window.saveData=async function(){
   if(!activeUser||!client)return false;
   try{
    await cloudWrite(appData,cloudRevision);
    const payload=JSON.stringify(appData);
    try{if(!db)await openDB();const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put(JSON.parse(payload),'appData');localStorage.setItem(STORE,payload);}catch(_){}
-   render();setCloud('Cloud synchronized');return true;
-  }catch(e){window.__classTrackSaveError=e.message;setCloud('Sync error');showSaveStatus('Cloud save failed: '+e.message,'error');return false;}
+   render();setCloud('Cloud synced');return true;
+  }catch(e){window.__classTrackSaveError=e.message;setCloud('Sync error',true);showSaveStatus('Cloud save failed: '+e.message,'error');return false;}
  };
- async function verifyProfileAndEnter(user,expectedRole){
-  const {data:profile,error}=await client.from('profiles').select('role,is_active').eq('id',user.id).single();
-  if(error)throw error;
-  if(profile?.is_active===false){await client.auth.signOut();throw new Error('This account has been disabled by an administrator.');}
-  const role=profile?.role||'student';
-  if(expectedRole&&role!==expectedRole){await client.auth.signOut();throw new Error('Choose the correct sign-in type for this account.');}
-  await enterWorkspace(user,role);
+
+ async function fetchProfile(userId){
+  let res=await client.from('profiles').select('display_name,student_code,role,is_active,created_at').eq('id',userId).single();
+  if(res.error){
+   // Fallback if optional columns are missing in an older schema.
+   res=await client.from('profiles').select('role,is_active').eq('id',userId).single();
+  }
+  if(res.error)throw res.error;
+  return res.data||{};
  }
+
+ async function verifyProfileAndEnter(user,expectedRole){
+  const profile=await fetchProfile(user.id);
+  if(profile?.is_active===false){
+   await client.auth.signOut();
+   throw new Error('This account has been disabled by an administrator.');
+  }
+  const role=profile?.role||'student';
+  if(expectedRole&&role!==expectedRole){
+   await client.auth.signOut();
+   if(expectedRole==='student'&&role==='admin')throw new Error('This is an Administrator account. Please use Admin Login.');
+   if(expectedRole==='admin'&&role==='student')throw new Error('This is a Student account. Please use Student Login.');
+   throw new Error('Please use the matching login portal for this account.');
+  }
+  await enterWorkspace(user,role,profile);
+ }
+
+ // Wire show/hide password toggles cleanly.
+ document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-toggle-pass]');
+  if(!t)return;
+  const input=$(t.dataset.togglePass);
+  if(!input)return;
+  const next=input.type==='password'?'text':'password';
+  input.type=next;
+  t.textContent=next==='text'?'Hide':'Show';
+  t.setAttribute('aria-label',next==='text'?'Hide password':'Show password');
+ });
+
+ // Wire portal navigation buttons.
+ $('ctOpenStudentLogin')?.addEventListener('click',()=>showPortalView('student'));
+ $('ctOpenAdminLogin')?.addEventListener('click',()=>showPortalView('admin'));
+ $('ctSwitchToAdmin')?.addEventListener('click',()=>showPortalView('admin'));
+ $('ctSwitchToStudent')?.addEventListener('click',()=>showPortalView('student'));
+ document.querySelectorAll('[data-portal-back]').forEach(b=>b.addEventListener('click',()=>showPortalView('chooser')));
+ window.addEventListener('hashchange',()=>{if(!activeUser&&!location.hash.includes('type=recovery'))showPortalView(getRequestedPortal());});
+
  async function init(){
-  if(!configured||!window.supabase?.createClient){$('ctConfigWarning').classList.remove('ct-auth-hidden');$('ctAuthForm').classList.add('ct-auth-hidden');showAuth();return;}
-  client=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-  const syncRoleUi=()=>{
-   const admin=$('ctLoginRole').value==='admin';
-   $('ctLoginIdLabel').firstChild.textContent=admin?'Administrator email':'Student code';
-   $('ctAuthEmail').type=admin?'email':'text';
-   $('ctAuthEmail').placeholder=admin?'admin@example.com':'Enter your unique student code';
-   $('ctForgot').classList.toggle('ct-auth-hidden',authMode==='reset'||!admin);
+  const ensureClient=()=>{
+   if(client)return true;
+   if(!configured)return false;
+   if(window.supabase?.createClient){
+    client=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    return true;
+   }
+   return false;
   };
-  $('ctLoginRole').addEventListener('change',syncRoleUi);syncRoleUi();
-  $('ctAuthForm').addEventListener('submit',async e=>{
-   e.preventDefault();if(authBusy)return;authBusy=true;
-   const role=$('ctLoginRole').value,rawId=$('ctAuthEmail').value.trim(),password=$('ctAuthPassword').value;
-   const email=role==='student'?rawId.toLowerCase()+'@students.classtrack.invalid':rawId;
-   $('ctAuthSubmit').disabled=true;setStatus('Signing in…');
+
+  // Student Login submit (always bound so validation & errors work even offline)
+  $('ctStudentForm')?.addEventListener('submit',async e=>{
+   e.preventDefault();if(authBusy)return;
+   const rawCode=$('ctStudentCode').value.trim();
+   const password=$('ctStudentPassword').value;
+   if(rawCode.includes('@')){
+    setElStatus('ctStudentStatus','Please enter your Student Code (not an email address). Administrators can sign in via Admin Login.','error');
+    return;
+   }
+   if(!ensureClient()){
+    setElStatus('ctStudentStatus',configured?'Could not reach the cloud authentication service. Check your internet connection and reload.':'Cloud setup is incomplete. Check supabase-config.js.','error');
+    return;
+   }
+   authBusy=true;$('ctStudentSubmit').disabled=true;setElStatus('ctStudentStatus','Signing in…');
    try{
-    if(authMode==='reset'){const {error}=await client.auth.updateUser({password});if(error)throw error;await client.auth.signOut();activeUser=null;cloudRevision=0;setMode('login');syncRoleUi();setStatus('Password updated. Sign in again.','ok');}
-    else{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;await verifyProfileAndEnter(data.user,role);}
-   }catch(err){setStatus(err.message||'Authentication failed.','error');}
-   finally{authBusy=false;$('ctAuthSubmit').disabled=false;}
+    const email=rawCode.toLowerCase()+STUDENT_DOMAIN;
+    const {data,error}=await client.auth.signInWithPassword({email,password});
+    if(error)throw new Error(/invalid login/i.test(error.message)?'Incorrect Student Code or password. Check your code or ask your administrator.':error.message);
+    await verifyProfileAndEnter(data.user,'student');
+   }catch(err){setElStatus('ctStudentStatus',err.message||'Could not sign in.','error');}
+   finally{authBusy=false;$('ctStudentSubmit').disabled=false;}
   });
-  $('ctForgot').addEventListener('click',async()=>{
-   const email=$('ctAuthEmail').value.trim();if(!email){setStatus('Enter your administrator email first.','error');return;}
-   try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;setStatus('Password reset instructions sent if the account exists.','ok');}
-   catch(e){setStatus(e.message,'error');}
+
+  // Admin Login submit
+  $('ctAdminForm')?.addEventListener('submit',async e=>{
+   e.preventDefault();if(authBusy)return;
+   const email=$('ctAdminEmail').value.trim();
+   const password=$('ctAdminPassword').value;
+   if(!ensureClient()){
+    setElStatus('ctAdminStatus',configured?'Could not reach the cloud authentication service. Check your internet connection and reload.':'Cloud setup is incomplete. Check supabase-config.js.','error');
+    return;
+   }
+   authBusy=true;$('ctAdminSubmit').disabled=true;setElStatus('ctAdminStatus','Signing in as administrator…');
+   try{
+    const {data,error}=await client.auth.signInWithPassword({email,password});
+    if(error)throw new Error(/invalid login/i.test(error.message)?'Incorrect administrator email or password.':error.message);
+    await verifyProfileAndEnter(data.user,'admin');
+   }catch(err){setElStatus('ctAdminStatus',err.message||'Could not sign in.','error');}
+   finally{authBusy=false;$('ctAdminSubmit').disabled=false;}
   });
-  $('ctSignOut').addEventListener('click',async()=>{
-   if(!confirm('Sign out?'))return;
-   await client.auth.signOut();activeUser=null;cloudRevision=0;adminStudents=[];
+
+  // Admin password reset request
+  $('ctForgot')?.addEventListener('click',async()=>{
+   const email=$('ctAdminEmail').value.trim();
+   if(!email){setElStatus('ctAdminStatus','Enter your administrator email first, then click Forgot admin password.','error');$('ctAdminEmail').focus();return;}
+   if(!ensureClient()){
+    setElStatus('ctAdminStatus',configured?'Could not reach the cloud service to send a reset link. Check your internet connection and reload.':'Cloud setup is incomplete. Check supabase-config.js.','error');
+    return;
+   }
+   setElStatus('ctAdminStatus','Sending reset instructions…');
+   try{
+    const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+'#admin'});
+    if(error)throw error;
+    setElStatus('ctAdminStatus','Password reset link sent if that administrator account exists.','ok');
+   }catch(e){setElStatus('ctAdminStatus',e.message,'error');}
+  });
+
+  // Password recovery form
+  $('ctResetForm')?.addEventListener('submit',async e=>{
+   e.preventDefault();if(authBusy)return;
+   const pass=$('ctResetPassword').value,confirmPass=$('ctResetConfirm').value;
+   if(pass!==confirmPass){setElStatus('ctResetStatus','Passwords do not match.','error');return;}
+   if(!ensureClient()){
+    setElStatus('ctResetStatus','Could not reach the cloud service. Check your internet connection and reload.','error');
+    return;
+   }
+   authBusy=true;$('ctResetSubmit').disabled=true;setElStatus('ctResetStatus','Updating password…');
+   try{
+    const {error}=await client.auth.updateUser({password:pass});
+    if(error)throw error;
+    await client.auth.signOut();activeUser=null;activeProfile=null;cloudRevision=0;
+    showAuth('admin');
+    setElStatus('ctAdminStatus','Password updated! Sign in with your new password.','ok');
+   }catch(err){setElStatus('ctResetStatus',err.message||'Could not update password.','error');}
+   finally{authBusy=false;$('ctResetSubmit').disabled=false;}
+  });
+
+  // Sign out
+  $('ctSignOut')?.addEventListener('click',async()=>{
+   if(!confirm('Sign out of ClassTrack?'))return;
+   const wasAdmin=window.__ctIsAdmin;
+   if(client)await client.auth.signOut();
+   activeUser=null;activeProfile=null;cloudRevision=0;adminStudents=[];adminWorkspaces=new Map();lastCreatedCreds=null;
    try{localStorage.removeItem(STORE);}catch(_){}
-   showAuth();setMode('login');syncRoleUi();setStatus('Signed out.','ok');
+   showAuth(wasAdmin?'admin':'student');
+   setElStatus(wasAdmin?'ctAdminStatus':'ctStudentStatus','Signed out successfully.','ok');
   });
-  $('ctDeleteAccount').addEventListener('click',async()=>{
+
+  // Student account deletion
+  $('ctDeleteAccount')?.addEventListener('click',async()=>{
    if(!activeUser||window.__ctIsAdmin)return;
-   if(prompt('Type DELETE to permanently delete your account:')!=='DELETE')return;
-   try{await callEdgeFunction('delete-account',{});activeUser=null;cloudRevision=0;await client.auth.signOut();showAuth();setStatus('Account deleted.','ok');}
-   catch(e){setStatus('Could not delete account: '+e.message,'error');}
+   if(prompt('Type DELETE to permanently delete your student account and all records:')!=='DELETE')return;
+   try{
+    await callEdgeFunction('delete-account',{});
+    activeUser=null;activeProfile=null;cloudRevision=0;
+    await client.auth.signOut();
+    showAuth('student');
+    setElStatus('ctStudentStatus','Account deleted permanently.','ok');
+   }catch(e){alert('Could not delete account: '+e.message);}
   });
+
+  if(!configured){
+   $('ctConfigWarning').classList.remove('ct-auth-hidden');
+   showAuth();
+   return;
+  }
+  if(!ensureClient()){
+   showAuth();
+   const v=getRequestedPortal();
+   if(v==='student')setElStatus('ctStudentStatus','Could not reach the cloud authentication service. Check your internet connection and reload.','error');
+   else if(v==='admin')setElStatus('ctAdminStatus','Could not reach the cloud authentication service. Check your internet connection and reload.','error');
+   return;
+  }
+
   client.auth.onAuthStateChange((event)=>{
-   if(event==='SIGNED_OUT'){activeUser=null;adminStudents=[];showAuth();}
-   else if(event==='PASSWORD_RECOVERY'){activeUser=null;showAuth();setMode('reset');setStatus('Enter a new password.');}
+   if(event==='SIGNED_OUT'){activeUser=null;activeProfile=null;adminStudents=[];adminWorkspaces=new Map();showAuth();}
+   else if(event==='PASSWORD_RECOVERY'){activeUser=null;activeProfile=null;showAuth('reset');setElStatus('ctResetStatus','Enter and confirm your new password.');}
   });
+
   const isRecovery=location.hash.includes('type=recovery');
+  if(isRecovery){showAuth('reset');return;}
   const {data}=await client.auth.getSession();
-  if(isRecovery){showAuth();setMode('reset');return;}
-  if(data.session){try{await verifyProfileAndEnter(data.session.user,null);}catch(e){showAuth();setMode('login');setStatus(e.message,'error');}}
-  else{showAuth();setMode('login');}
+  if(data.session){
+   try{await verifyProfileAndEnter(data.session.user,null);}
+   catch(e){showAuth();const v=getRequestedPortal();setElStatus(v==='admin'?'ctAdminStatus':'ctStudentStatus',e.message,'error');}
+  }else{
+   showAuth();
+  }
  }
  window.addEventListener('DOMContentLoaded',init,{once:true});
 })();
