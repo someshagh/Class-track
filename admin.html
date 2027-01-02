@@ -1,21 +1,470 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0f6e6e">
-<link rel="icon" type="image/svg+xml" href="./icons/icon-192.svg">
-<title>Admin Login — ClassTrack</title>
-<meta http-equiv="refresh" content="0;url=./index.html?portal=admin">
-<style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;font:15px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:#f2f8f8;color:#1c2536;padding:24px;text-align:center}
-a{color:#0f6e6e;font-weight:700}
-</style>
-<script>
-location.replace('./index.html?portal=admin'+(location.hash||'#admin'));
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="ClassTrack Admin Console — Take bulk class attendance, manage students, subjects, timetable, and reports.">
+  <meta name="theme-color" content="#0f6e6e">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon-192.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>Admin Console — ClassTrack</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js"></script>
 </head>
-<body>
-<p>Opening <b>ClassTrack Admin Login</b>… <a href="./index.html?portal=admin#admin">Click here if not redirected.</a></p>
+<body class="theme-admin">
+  <!-- Admin Login View -->
+  <section id="loginView" class="auth-shell">
+    <div class="auth-wrap narrow">
+      <div class="auth-card">
+        <div class="auth-card-top">
+          <a class="back-link" href="./index.html">← All portals</a>
+          <span class="badge admin">Administrator Portal</span>
+        </div>
+        <div class="brand-row" style="margin-bottom:14px">
+          <div class="logo admin">🛡️</div>
+          <div>
+            <h1>Admin Login</h1>
+            <p>ClassTrack Management Console</p>
+          </div>
+        </div>
+        <h2>Administrator Sign In</h2>
+        <p class="auth-sub">Sign in with your administrator email to take attendance and manage students.</p>
+        <form id="adminLoginForm" class="auth-form">
+          <div class="field">
+            <label for="adminEmail">Administrator Email</label>
+            <input id="adminEmail" type="email" autocomplete="email" required maxlength="254" placeholder="admin@example.com">
+          </div>
+          <div class="field">
+            <label for="adminPassword">Password</label>
+            <div class="pass-wrap">
+              <input id="adminPassword" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="Enter your password">
+              <button type="button" class="pass-toggle" data-toggle-pass="adminPassword" aria-label="Show password">Show</button>
+            </div>
+          </div>
+          <button id="adminLoginBtn" class="btn primary block" type="submit">Sign in as Admin</button>
+        </form>
+        <button id="forgotBtn" class="btn block" type="button" style="margin-top:9px;font-size:13.5px;padding:10px">Forgot admin password?</button>
+        <p id="loginNotice" class="notice" role="status" aria-live="polite"></p>
+        <div class="auth-switch">
+          <span>Are you a student?</span>
+          <a href="./student.html" style="font-weight:750">Go to Student Login</a>
+        </div>
+      </div>
+      <p class="auth-footer">
+        Administrator access is strictly restricted.<br>
+        <a href="./privacy.html">Privacy policy</a> · <a href="./terms.html">Terms</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Password Recovery View -->
+  <section id="resetView" class="auth-shell hidden">
+    <div class="auth-wrap narrow">
+      <div class="auth-card">
+        <div class="auth-card-top">
+          <span class="badge admin">Password Recovery</span>
+        </div>
+        <h2>Set a new password</h2>
+        <p class="auth-sub">Choose a strong password (at least 8 characters) for your administrator account.</p>
+        <form id="resetForm" class="auth-form">
+          <div class="field">
+            <label for="resetPass">New Password</label>
+            <div class="pass-wrap">
+              <input id="resetPass" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="At least 8 characters">
+              <button type="button" class="pass-toggle" data-toggle-pass="resetPass" aria-label="Show password">Show</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="resetPassConfirm">Confirm New Password</label>
+            <input id="resetPassConfirm" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="Re-enter password">
+          </div>
+          <button id="resetSubmitBtn" class="btn primary block" type="submit">Update password</button>
+        </form>
+        <p id="resetNotice" class="notice" role="status" aria-live="polite"></p>
+        <div class="auth-switch">
+          <span>Back to sign in?</span>
+          <a href="./admin.html" style="font-weight:750">Admin Login</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Authenticated Admin Console -->
+  <div id="adminApp" class="app hidden">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="logo admin">🛡️</div>
+        <div>
+          <h1>ClassTrack Admin</h1>
+          <p>Full Attendance &amp; Student Management</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="refreshBtn" class="btn sm" type="button">↻ Refresh</button>
+        <button id="themeToggle" class="btn sm" type="button">☾ Dark</button>
+        <button id="signOutBtn" class="btn sm" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <div class="identity-bar">
+      <div class="identity-left">
+        <span class="badge admin">Administrator · Full edit</span>
+        <strong id="adminIdentity">—</strong>
+      </div>
+      <a class="btn sm" href="./student.html" target="_blank" rel="noopener">Open Student Portal ↗</a>
+    </div>
+
+    <div id="setupBanner" class="notice error hidden" style="margin-bottom:14px"></div>
+
+    <nav class="tabs" aria-label="Admin navigation">
+      <button class="tab active" data-tab="take">✓ Take Attendance</button>
+      <button class="tab" data-tab="dashboard">▦ Dashboard &amp; Alerts</button>
+      <button class="tab" data-tab="students">👥 Students</button>
+      <button class="tab" data-tab="schedule">▤ Subjects &amp; Schedule</button>
+      <button class="tab" data-tab="reports">⎙ Reports</button>
+    </nav>
+
+    <!-- Tab 1: Bulk Take Attendance -->
+    <section id="tab-take">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Take Class Attendance</h2>
+            <p>Pick a date and subject, mark everyone on one screen, and click Save once.</p>
+          </div>
+          <span id="attHolidayTag" class="badge warn hidden"></span>
+        </div>
+
+        <div class="form-grid three">
+          <div class="field">
+            <label for="attDate">Class Date *</label>
+            <input id="attDate" type="date" required>
+          </div>
+          <div class="field">
+            <label for="attSubject">Subject *</label>
+            <select id="attSubject"><option value="">Select a subject</option></select>
+          </div>
+          <div class="field">
+            <label for="attClassFilter">Class / Batch</label>
+            <select id="attClassFilter"><option value="">All active students</option></select>
+          </div>
+          <div class="field full">
+            <label for="attTopic">Topic taught (optional)</label>
+            <input id="attTopic" type="text" maxlength="120" placeholder="e.g. Chapter 4 — Linear Equations">
+          </div>
+          <div class="field full">
+            <label for="attNotes">Class notes / homework (optional)</label>
+            <input id="attNotes" type="text" maxlength="300" placeholder="Visible to students on their calendar &amp; history">
+          </div>
+        </div>
+
+        <div class="att-summary-bar">
+          <div id="attLiveCounts"><b>0</b> Present · <b>0</b> Absent · <b>0</b> No class</div>
+          <div class="actions">
+            <button id="markAllPresent" class="btn sm" type="button">Mark all Present</button>
+            <button id="markAllAbsent" class="btn sm" type="button">Mark all Absent</button>
+            <button id="markAllNoClass" class="btn sm" type="button">No class</button>
+            <button id="saveAttendanceBtn" class="btn sm primary" type="button">Save Attendance</button>
+          </div>
+        </div>
+
+        <p id="attNotice" class="notice" role="status" aria-live="polite" style="margin-top:0;margin-bottom:10px"></p>
+        <div id="attStudentList" class="att-list"></div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Dashboard & Low-Attendance Alerts -->
+    <section id="tab-dashboard" class="hidden">
+      <div class="stats-grid">
+        <div class="stat accent"><small>Active Students</small><strong id="dashTotal">0</strong><span id="dashDisabledNote">0 disabled</span></div>
+        <div class="stat"><small>Class Average</small><strong id="dashAvg">—</strong><span>Overall attendance rate</span></div>
+        <div class="stat bad"><small>Below 75%</small><strong id="dashLow">0</strong><span>Students needing attention</span></div>
+        <div class="stat"><small>Records This Month</small><strong id="dashMonthCount">0</strong><span>Total student marks</span></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Low Attendance Alerts (&lt; 75%)</h2>
+            <p>Students who currently need extra classes to stay safe.</p>
+          </div>
+        </div>
+        <div id="lowAttendanceList" class="alert-list"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Subject-wise Overview</h2>
+            <p>Class-wide attendance across all subjects.</p>
+          </div>
+        </div>
+        <div id="dashSubjectTable"></div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Students Management -->
+    <section id="tab-students" class="hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Add New Student</h2>
+            <p>Creates a Student Code login. Students have view-only access.</p>
+          </div>
+        </div>
+        <form id="createStudentForm" class="form-grid three">
+          <div class="field">
+            <label for="newStuName">Student Name *</label>
+            <input id="newStuName" maxlength="80" required placeholder="e.g. Aarav Kulkarni">
+          </div>
+          <div class="field">
+            <label for="newStuCode">Student Code *</label>
+            <input id="newStuCode" maxlength="24" autocapitalize="characters" required placeholder="e.g. BCA-2026-01">
+          </div>
+          <div class="field">
+            <label for="newStuClass">Class / Batch (optional)</label>
+            <input id="newStuClass" maxlength="60" placeholder="e.g. BCA Sem 2">
+          </div>
+          <div class="field full">
+            <label for="newStuPass">Initial Password (min 8 chars) *</label>
+            <div class="actions">
+              <div class="pass-wrap" style="flex:1;min-width:220px">
+                <input id="newStuPass" type="password" minlength="8" maxlength="128" required placeholder="Set initial password">
+                <button type="button" class="pass-toggle" data-toggle-pass="newStuPass" aria-label="Show password">Show</button>
+              </div>
+              <button id="genPassBtn" class="btn" type="button">Generate password</button>
+              <button id="createStudentBtn" class="btn primary" type="submit">＋ Create Student</button>
+            </div>
+          </div>
+        </form>
+        <p id="createStudentNotice" class="notice" role="status" aria-live="polite"></p>
+        <div id="createdCredsBox" class="creds-box hidden">
+          <b>✓ Student created — share these login details:</b>
+          <div id="createdCredsItems" class="creds-items"></div>
+          <div class="actions">
+            <button id="copyCredsBtn" class="btn sm primary" type="button">Copy login details</button>
+            <button class="btn sm" type="button" onclick="document.getElementById('createdCredsBox').classList.add('hidden')">Dismiss</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Students Directory</h2>
+            <p id="stuCountHint">0 students</p>
+          </div>
+          <div class="filters">
+            <input id="stuSearch" type="search" placeholder="Search name or code…">
+            <select id="stuStatusFilter">
+              <option value="all">All statuses</option>
+              <option value="active">Active only</option>
+              <option value="disabled">Disabled only</option>
+            </select>
+            <button id="exportStudentsBtn" class="btn sm" type="button">Export CSV</button>
+          </div>
+        </div>
+        <div id="studentsTable"></div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Subjects, Timetable, Holidays & Exams -->
+    <section id="tab-schedule" class="hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Subjects</h2>
+            <p>Shared for the entire class — no subject limit.</p>
+          </div>
+        </div>
+        <form id="subjectForm" class="form-grid three" style="margin-bottom:14px">
+          <div class="field">
+            <label for="subName">Subject Name *</label>
+            <input id="subName" maxlength="60" required placeholder="e.g. Mathematics">
+          </div>
+          <div class="field">
+            <label for="subCode">Code (optional)</label>
+            <input id="subCode" maxlength="20" placeholder="e.g. MATH101">
+          </div>
+          <div class="field">
+            <label for="subTeacher">Teacher (optional)</label>
+            <input id="subTeacher" maxlength="60" placeholder="e.g. Prof. Rao">
+          </div>
+          <div class="full">
+            <button class="btn primary" type="submit">＋ Add Subject</button>
+          </div>
+        </form>
+        <div id="subjectsTable"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Weekly Timetable</h2>
+            <p>Shown automatically on every student's Schedule tab.</p>
+          </div>
+        </div>
+        <form id="slotForm" class="form-grid three" style="margin-bottom:14px">
+          <div class="field">
+            <label for="slotDay">Day *</label>
+            <select id="slotDay">
+              <option value="1">Monday</option>
+              <option value="2">Tuesday</option>
+              <option value="3">Wednesday</option>
+              <option value="4">Thursday</option>
+              <option value="5">Friday</option>
+              <option value="6">Saturday</option>
+              <option value="0">Sunday</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="slotSubject">Subject *</label>
+            <select id="slotSubject" required></select>
+          </div>
+          <div class="field">
+            <label for="slotRoom">Room (optional)</label>
+            <input id="slotRoom" maxlength="30" placeholder="e.g. Room 204">
+          </div>
+          <div class="field">
+            <label for="slotStart">Start Time *</label>
+            <input id="slotStart" type="time" required value="09:00">
+          </div>
+          <div class="field">
+            <label for="slotEnd">End Time *</label>
+            <input id="slotEnd" type="time" required value="10:00">
+          </div>
+          <div class="field" style="align-self:end">
+            <button class="btn primary" type="submit">＋ Add Slot</button>
+          </div>
+        </form>
+        <div id="adminWeekGrid"></div>
+      </div>
+
+      <div class="two-col" style="margin-top:14px">
+        <div class="panel" style="margin:0">
+          <div class="panel-head"><h2>Holidays</h2></div>
+          <form id="holidayForm" class="form-grid" style="margin-bottom:12px">
+            <div class="field"><label for="holDate">Date *</label><input id="holDate" type="date" required></div>
+            <div class="field"><label for="holName">Name *</label><input id="holName" maxlength="60" required placeholder="e.g. Independence Day"></div>
+            <div class="full"><button class="btn sm primary" type="submit">＋ Add Holiday</button></div>
+          </form>
+          <div id="holidaysTable"></div>
+        </div>
+
+        <div class="panel" style="margin:0">
+          <div class="panel-head"><h2>Exams</h2></div>
+          <form id="examForm" class="form-grid" style="margin-bottom:12px">
+            <div class="field"><label for="exSubject">Subject *</label><select id="exSubject" required></select></div>
+            <div class="field"><label for="exTitle">Title *</label><input id="exTitle" maxlength="80" required placeholder="e.g. Midterm Exam"></div>
+            <div class="field"><label for="exDate">Date *</label><input id="exDate" type="date" required></div>
+            <div class="field"><label for="exTime">Time</label><input id="exTime" type="time"></div>
+            <div class="field"><label for="exMax">Max Marks</label><input id="exMax" type="number" min="1" value="100"></div>
+            <div class="field"><label for="exVenue">Venue</label><input id="exVenue" maxlength="60" placeholder="e.g. Hall A"></div>
+            <div class="full"><button class="btn sm primary" type="submit">＋ Add Exam</button></div>
+          </form>
+          <div id="examsTable"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 5: Reports -->
+    <section id="tab-reports" class="hidden">
+      <div class="panel">
+        <div class="print-only">
+          <h2 style="margin:0">ClassTrack — Official Attendance Report</h2>
+          <p id="printReportMeta" style="margin:4px 0 0;font-size:12px"></p>
+        </div>
+        <div class="panel-head">
+          <div>
+            <h2>Attendance Reports</h2>
+            <p>Export real CSV (opens cleanly in Excel) or print a PDF sheet.</p>
+          </div>
+          <div class="actions no-print">
+            <button id="repExportCsvBtn" class="btn sm" type="button">Export CSV</button>
+            <button id="repPrintBtn" class="btn sm primary" type="button">Print / PDF</button>
+          </div>
+        </div>
+        <div class="filters no-print" style="margin-bottom:12px">
+          <input id="repMonth" type="month" aria-label="Filter by month">
+          <select id="repSubject" aria-label="Filter by subject"><option value="">All subjects</option></select>
+          <select id="repClass" aria-label="Filter by class"><option value="">All classes</option></select>
+          <button id="repClearBtn" class="btn sm" type="button">All time</button>
+        </div>
+        <div id="repSummary" class="hint" style="margin:0 0 10px"></div>
+        <div id="repTable"></div>
+        <div class="print-only print-sign">
+          <span>Prepared by: _____________________</span>
+          <span>Authorized Signature: _____________________</span>
+        </div>
+      </div>
+    </section>
+
+    <p class="foot no-print">ClassTrack v2 Admin Console · Changes sync immediately to Supabase.</p>
+  </div>
+
+  <!-- Student Details Modal -->
+  <dialog id="studentDetailModal" class="modal">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <div>
+          <h2 id="detailTitle">Student Details</h2>
+          <p id="detailSub">—</p>
+        </div>
+        <button class="btn sm" type="button" onclick="document.getElementById('studentDetailModal').close()">✕ Close</button>
+      </div>
+      <div id="detailBody" style="display:grid;gap:14px"></div>
+    </div>
+  </dialog>
+
+  <!-- Edit Student Modal -->
+  <dialog id="editStudentModal" class="modal narrow">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <div><h2>Edit Student</h2><p id="editStuSub">—</p></div>
+        <button class="btn sm" type="button" onclick="document.getElementById('editStudentModal').close()">✕</button>
+      </div>
+      <form id="editStudentForm" class="auth-form">
+        <input type="hidden" id="editStuId">
+        <div class="field"><label for="editStuName">Student Name *</label><input id="editStuName" maxlength="80" required></div>
+        <div class="field"><label for="editStuClass">Class / Batch</label><input id="editStuClass" maxlength="60"></div>
+        <p id="editStuNotice" class="notice" style="margin:0"></p>
+        <div class="actions" style="justify-content:flex-end">
+          <button class="btn" type="button" onclick="document.getElementById('editStudentModal').close()">Cancel</button>
+          <button class="btn primary" id="editStuSubmit" type="submit">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Reset Password Modal -->
+  <dialog id="resetPassModal" class="modal narrow">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <div><h2>Reset Password</h2><p id="resetStuSub">—</p></div>
+        <button class="btn sm" type="button" onclick="document.getElementById('resetPassModal').close()">✕</button>
+      </div>
+      <form id="resetStuPassForm" class="auth-form">
+        <input type="hidden" id="resetStuId">
+        <input type="hidden" id="resetStuCode">
+        <div class="field">
+          <label for="resetStuNewPass">New Password (min 8 chars) *</label>
+          <div class="pass-wrap">
+            <input id="resetStuNewPass" type="password" minlength="8" maxlength="128" required placeholder="Enter new password">
+            <button type="button" class="pass-toggle" data-toggle-pass="resetStuNewPass" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <div class="actions"><button id="resetStuGenBtn" class="btn sm" type="button">Generate password</button></div>
+        <p id="resetStuNotice" class="notice" style="margin:0"></p>
+        <div class="actions" style="justify-content:flex-end">
+          <button class="btn" type="button" onclick="document.getElementById('resetPassModal').close()">Cancel</button>
+          <button class="btn primary" id="resetStuSubmit" type="submit">Update password</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="./common.js"></script>
+  <script src="./admin.js"></script>
 </body>
 </html>

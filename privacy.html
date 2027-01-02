@@ -1,1 +1,28 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ClassTrack Privacy & Data Policy</title><style>body{font:16px/1.65 system-ui;max-width:800px;margin:40px auto;padding:0 18px;color:#202638}h1{color:#4659d9}li{margin:8px 0}</style><h1>ClassTrack Privacy & Data Policy</h1><p><b>Release note:</b> This policy is a launch template. The operator must add a real contact email, legal entity/owner details, retention terms and jurisdiction-specific disclosures before public release.</p><h2>Information stored</h2><p>ClassTrack stores account email and academic workspace information that a student enters, including subjects, attendance, timetable, notes, tasks, examinations and performance records.</p><h2>Storage and access</h2><p>Academic records are stored in a Supabase-hosted database. Row Level Security is intended to restrict each account to its own records. The website uses the Supabase public client key; privileged service keys must never be placed in the browser.</p><h2>Local device data</h2><p>ClassTrack may retain a local browser copy for recovery and offline use. Shared devices can expose locally stored records to later users of the same browser profile. Sign out and avoid shared devices for sensitive records.</p><h2>Retention and deletion</h2><p>Users should be provided a way to export and request deletion of their account and associated records. Account deletion must be implemented and tested by the operator before public launch.</p><h2>Contact</h2><p>Replace this placeholder with the operator's verified privacy contact before enabling public registration.</p></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Privacy Policy — ClassTrack</title>
+  <link rel="icon" type="image/svg+xml" href="./icons/icon-192.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app" style="max-width:760px">
+    <div class="panel">
+      <div class="panel-head">
+        <h1>Privacy Policy</h1>
+        <a class="btn sm" href="./index.html">← Back to ClassTrack</a>
+      </div>
+      <h2>Information Stored</h2>
+      <p>ClassTrack stores student display names, assigned Student Codes, class/batch names, attendance records (date, subject, status, topic, notes), timetable slots, holidays, and exam schedules entered by your institution's administrator.</p>
+      <h2>Access Control</h2>
+      <p>All data is stored in Supabase with Row Level Security (RLS) enabled. Students have <b>read-only</b> access to their own attendance records and cannot view or edit another student's data. Only active administrators can create accounts, update details, or mark attendance.</p>
+      <h2>Account Management</h2>
+      <p>Student accounts are created and managed by your administrator. To request a password reset, correction, or account removal, contact your administrator directly.</p>
+      <h2>Browser Storage</h2>
+      <p>ClassTrack caches static app files for fast loading and stores your light/dark theme preference locally. It does not use advertising trackers.</p>
+    </div>
+  </main>
+</body>
+</html>

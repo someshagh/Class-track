@@ -1,21 +1,209 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#4659d9">
-<link rel="icon" type="image/svg+xml" href="./icons/icon-192.svg">
-<title>Student Login — ClassTrack</title>
-<meta http-equiv="refresh" content="0;url=./index.html?portal=student">
-<style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;font:15px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:#f5f7fc;color:#1c2536;padding:24px;text-align:center}
-a{color:#4659d9;font-weight:700}
-</style>
-<script>
-location.replace('./index.html?portal=student'+(location.hash||'#student'));
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="ClassTrack Student Portal — View your attendance percentage, calendar, history, and class schedule.">
+  <meta name="theme-color" content="#4659d9">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon-192.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>Student Portal — ClassTrack</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js"></script>
 </head>
 <body>
-<p>Opening <b>ClassTrack Student Login</b>… <a href="./index.html?portal=student#student">Click here if not redirected.</a></p>
+  <!-- Student Login View -->
+  <section id="loginView" class="auth-shell">
+    <div class="auth-wrap narrow">
+      <div class="auth-card">
+        <div class="auth-card-top">
+          <a class="back-link" href="./index.html">← All portals</a>
+          <span class="badge primary">Student Portal</span>
+        </div>
+        <div class="brand-row" style="margin-bottom:14px">
+          <div class="logo">🎓</div>
+          <div>
+            <h1>Student Login</h1>
+            <p>View-only attendance portal</p>
+          </div>
+        </div>
+        <h2>Check your attendance</h2>
+        <p class="auth-sub">Enter the Student Code and password given to you by your administrator.</p>
+        <form id="studentLoginForm" class="auth-form">
+          <div class="field">
+            <label for="studentCode">Student Code</label>
+            <input id="studentCode" type="text" autocomplete="username" autocapitalize="characters" spellcheck="false" required maxlength="24" placeholder="e.g. BCA-2026-01">
+          </div>
+          <div class="field">
+            <label for="studentPassword">Password</label>
+            <div class="pass-wrap">
+              <input id="studentPassword" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="Enter your password">
+              <button type="button" class="pass-toggle" data-toggle-pass="studentPassword" aria-label="Show password">Show</button>
+            </div>
+          </div>
+          <button id="studentLoginBtn" class="btn primary block" type="submit">Sign in as Student</button>
+        </form>
+        <p id="loginNotice" class="notice" role="status" aria-live="polite"></p>
+        <div class="auth-switch">
+          <span>Are you an administrator?</span>
+          <a href="./admin.html" style="font-weight:750">Go to Admin Login</a>
+        </div>
+      </div>
+      <p class="auth-footer">
+        Forgot your password or need a Student Code? Contact your administrator.<br>
+        <a href="./privacy.html">Privacy policy</a> · <a href="./terms.html">Terms</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Authenticated Student App (100% View-Only) -->
+  <div id="studentApp" class="app hidden">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="logo">🎓</div>
+        <div>
+          <h1>ClassTrack</h1>
+          <p>Student Attendance Portal</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="refreshBtn" class="btn sm" type="button">↻ Refresh</button>
+        <button id="themeToggle" class="btn sm" type="button">☾ Dark</button>
+        <button id="signOutBtn" class="btn sm" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <div class="identity-bar">
+      <div class="identity-left">
+        <span class="badge primary">Student · View only</span>
+        <strong id="studentIdentity">—</strong>
+        <span id="studentClassBadge" class="badge muted hidden"></span>
+      </div>
+      <span class="hint" style="margin:0">Only your administrator can update records.</span>
+    </div>
+
+    <nav class="tabs" aria-label="Student navigation">
+      <button class="tab active" data-tab="overview">Overview</button>
+      <button class="tab" data-tab="calendar">Calendar</button>
+      <button class="tab" data-tab="history">History</button>
+      <button class="tab" data-tab="schedule">Schedule &amp; Exams</button>
+    </nav>
+
+    <!-- Tab 1: Overview -->
+    <section id="tab-overview">
+      <div class="panel" style="margin-bottom:14px">
+        <div class="panel-head" style="margin-bottom:4px">
+          <div>
+            <h2 id="overviewGreeting">Welcome</h2>
+            <p id="overviewGuidance">Loading your attendance…</p>
+          </div>
+          <span id="overviewStatusBadge" class="badge muted">—</span>
+        </div>
+        <div class="bar" style="height:10px;margin-top:10px"><i id="overviewBar" style="width:0%"></i></div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat accent"><small>Attendance Rate</small><strong id="kpiRate">—</strong><span>Present ÷ conducted</span></div>
+        <div class="stat"><small>Classes Conducted</small><strong id="kpiHeld">0</strong><span>Present + absent</span></div>
+        <div class="stat good"><small>Present</small><strong id="kpiPresent">0</strong><span>Classes attended</span></div>
+        <div class="stat bad"><small>Absent</small><strong id="kpiAbsent">0</strong><span>Classes missed</span></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>Subject-wise Attendance</h2><p>Target: 75% per subject</p></div>
+        </div>
+        <div id="subjectCards" class="subject-grid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Recent Classes</h2>
+          <button class="btn sm" type="button" id="goHistoryBtn">View full history →</button>
+        </div>
+        <div id="recentTable"></div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Calendar -->
+    <section id="tab-calendar" class="hidden">
+      <div class="panel">
+        <div class="cal-head">
+          <button class="btn sm" id="calPrev" type="button">‹ Prev</button>
+          <strong id="calMonthTitle">—</strong>
+          <button class="btn sm" id="calNext" type="button">Next ›</button>
+        </div>
+        <div class="cal-legend">
+          <span><i class="dot green"></i> All present</span>
+          <span><i class="dot yellow"></i> Mixed</span>
+          <span><i class="dot red"></i> Absent</span>
+          <span><i class="dot grey"></i> No class / holiday</span>
+        </div>
+        <div id="calGrid" class="cal-grid"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2 id="calSelectedTitle">Select a date</h2>
+          <span id="calHolidayBadge" class="badge warn hidden"></span>
+        </div>
+        <div id="calDayDetails"></div>
+      </div>
+    </section>
+
+    <!-- Tab 3: History -->
+    <section id="tab-history" class="hidden">
+      <div class="panel">
+        <div class="print-only">
+          <h2 id="printStudentTitle" style="margin:0">ClassTrack Attendance Report</h2>
+          <p id="printStudentSub" style="margin:4px 0 0;font-size:12px"></p>
+        </div>
+        <div class="panel-head">
+          <div><h2>Attendance History</h2><p>Filter, export CSV, or print your report.</p></div>
+          <div class="actions no-print">
+            <button class="btn sm" id="exportCsvBtn" type="button">Export CSV</button>
+            <button class="btn sm primary" id="printBtn" type="button">Print / PDF</button>
+          </div>
+        </div>
+        <div class="filters no-print" style="margin-bottom:12px">
+          <select id="filterSubject" aria-label="Filter by subject"><option value="">All subjects</option></select>
+          <input id="filterMonth" type="month" aria-label="Filter by month">
+          <select id="filterStatus" aria-label="Filter by status">
+            <option value="">All statuses</option>
+            <option value="present">Present</option>
+            <option value="absent">Absent</option>
+            <option value="noclass">No class</option>
+          </select>
+          <input id="filterSearch" type="search" placeholder="Search topic or notes…">
+          <button id="filterClearBtn" class="btn sm" type="button">Clear</button>
+        </div>
+        <div id="historySummary" class="hint" style="margin:0 0 10px"></div>
+        <div id="historyTable"></div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Schedule & Exams -->
+    <section id="tab-schedule" class="hidden">
+      <div class="panel">
+        <div class="panel-head"><div><h2>Weekly Timetable</h2><p>Class schedule set by your administrator.</p></div></div>
+        <div id="studentWeekGrid"></div>
+      </div>
+      <div class="two-col" style="margin-top:14px">
+        <div class="panel" style="margin:0">
+          <div class="panel-head"><h2>Upcoming Exams</h2></div>
+          <div id="studentExams"></div>
+        </div>
+        <div class="panel" style="margin:0">
+          <div class="panel-head"><h2>Holidays</h2></div>
+          <div id="studentHolidays"></div>
+        </div>
+      </div>
+    </section>
+
+    <p class="foot">ClassTrack Student Portal · Read-only view synced from your institution's database.</p>
+  </div>
+
+  <script src="./common.js"></script>
+  <script src="./student.js"></script>
 </body>
 </html>
